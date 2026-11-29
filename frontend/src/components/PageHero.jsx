@@ -33,7 +33,7 @@ const DESKTOP_SHADE = 'linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0
 // slidesLabel: accessible name of the slide group (e.g. "Our services")
 export default function PageHero({
   images, art, focus = 1.25, position = '50% 50%',
-  title, subtitle, actions = [], stats = [], breadcrumb = true, slides, slidesLabel
+  title, subtitle, actions = [], stats = [], breadcrumb = true, slides, slidesLabel, interval: propInterval
 }) {
   const media = slides
     ? slides.map(sl => ({ src: sl.image, position: sl.position || position, focus: sl.focus || focus, label: sl.label }))
@@ -41,6 +41,7 @@ export default function PageHero({
   const texts = slides || [{ title, subtitle, actions, stats }];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const interval = propInterval || (slides ? 3000 : 5000);
   // Slide photos: only the first loads with the page; each next one is added a few seconds before it
   // is shown (and kept), so the first photo is not competing with the others for bandwidth.
   const [shown, setShown] = useState(() => new Set([0]));
@@ -48,10 +49,9 @@ export default function PageHero({
     if (media.length < 2) return undefined;
     const next = (active + 1) % media.length;
     if (shown.has(next)) return undefined;
-    const timer = setTimeout(() => setShown(prev => new Set(prev).add(next)), active === 0 ? 2500 : 0);
+    const timer = setTimeout(() => setShown(prev => new Set(prev).add(next)), active === 0 ? Math.min(1000, Math.floor(interval / 2)) : 0);
     return () => clearTimeout(timer);
-  }, [active, media.length, shown]);
-  const interval = slides ? 7000 : 5000;
+  }, [active, media.length, shown, interval]);
   const autoplay = media.length > 1 && !(slides && prefersReducedMotion());
   // Entrance (CSS, index.css "Page hero entrance"): the photo settles from a slight zoom, the title
   // rises word by word with its highlight underlined, then the subtitle, buttons and facts follow.
@@ -69,9 +69,9 @@ export default function PageHero({
   } : {};
 
   return (
-    <section data-hero {...pauseProps} className="no-divider relative w-full overflow-hidden bg-neutral-900 lg:h-[680px]">
+    <section data-hero {...pauseProps} className={`no-divider relative w-full overflow-hidden bg-neutral-900 ${slides ? 'lg:aspect-[250/103] lg:min-h-[495px]' : 'lg:h-[680px]'}`}>
       {/* Media: a clear banner on phones/tablets, the whole hero from lg up */}
-      <div data-hero-media className={`relative h-64 sm:h-80 lg:absolute lg:inset-0 lg:h-auto overflow-hidden ${media.length > 0 ? 'bg-neutral-200' : 'bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-700'}`} aria-hidden="true">
+      <div data-hero-media className={`relative ${slides ? 'aspect-[250/103] w-full' : 'h-64 sm:h-80'} lg:absolute lg:inset-0 lg:h-auto lg:aspect-auto overflow-hidden ${media.length > 0 ? 'bg-neutral-900' : 'bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-700'}`} aria-hidden="true">
         {media.map((m, idx) => (shown.has(idx) || idx === active) && (
           <img
             key={m.src}
@@ -79,8 +79,8 @@ export default function PageHero({
             alt=""
             decoding="async"
             fetchpriority={idx === 0 ? 'high' : 'low'}
-            className={`hero-slide absolute inset-y-0 left-0 h-full max-w-none object-cover [object-position:var(--pos)] w-full lg:w-[var(--hero-w)] ${idx === active ? 'is-active opacity-100' : 'opacity-0'}`}
-            style={{ '--hero-w': `${m.focus * 100}%`, '--pos': m.position }}
+            className={`hero-slide absolute inset-0 w-full h-full object-cover ${slides ? 'object-center' : '[object-position:var(--pos,center)]'} ${idx === active ? 'is-active opacity-100' : 'opacity-0'}`}
+            style={{ '--pos': m.position }}
           />
         ))}
         {media.length === 0 && art && (
@@ -88,8 +88,8 @@ export default function PageHero({
             <div className="w-full h-full max-w-2xl flex items-center">{art}</div>
           </div>
         )}
-        {/* Phones/tablets: the banner's bottom edge runs into the navy text area */}
-        <div className="lg:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-neutral-900" />
+        {/* Phones/tablets: subtle gradient at bottom of banner */}
+        <div className="lg:hidden absolute inset-x-0 bottom-0 h-6 sm:h-8 bg-gradient-to-b from-transparent to-neutral-900/40 pointer-events-none" />
         {/* Desktop: neutral shade behind the text column only - the right side stays untouched */}
         <div className="hidden lg:block absolute inset-0" style={{ backgroundImage: DESKTOP_SHADE }} />
       </div>
@@ -127,7 +127,7 @@ export default function PageHero({
       )}
 
       {/* Text: white, straight on the photo (desktop) or on a dark panel under the banner (phones/tablets) */}
-      <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 ${breadcrumb ? 'pb-24' : 'pb-10'} lg:pt-0 lg:pb-16 lg:h-full lg:flex lg:items-center pointer-events-none`}>
+      <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 ${breadcrumb ? 'pb-24' : 'pb-10'} ${slides ? 'lg:py-10' : 'lg:pt-0 lg:pb-16'} lg:h-full lg:flex lg:items-center pointer-events-none`}>
         {/* every slide's text sits in the same grid cell, so the hero keeps the height of the longest
             one (nothing below moves when the slide changes); only the current one is visible */}
         <div

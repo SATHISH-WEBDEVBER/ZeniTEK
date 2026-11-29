@@ -17,22 +17,22 @@ import { CATALOG } from '../data/productCatalog';
 // Names, icons, links and points come from the product catalogue.
 const HERO_SERVICES = [
   {
-    id: 'solar-dryer', image: '/images/home-hero/slide-2.webp', position: '78% 50%',
+    id: 'solar-dryer', image: '/images/home-hero/slide-2.webp', position: 'right center',
     titleKeys: ['heroTitle1', 'heroTitle2'], subtitleKey: 'heroSubtitle', ctaKey: 'exploreModels',
     stats: [['1,200+', 'dryersInstalled'], ['500+ MT', 'foodSaved'], ['8', 'prod_glanceModels']],
   },
   {
     // parabolic trough collector, IIT Bhubaneswar, Odisha
-    id: 'solar-thermal', image: '/images/home-hero/service-solar-thermal.webp', position: '82% 50%',
+    id: 'solar-thermal', image: '/images/home-hero/service-solar-thermal.webp', position: 'right center',
     titleKeys: ['hero_svcThermalTitle1', 'hero_svcThermalTitle2'], subtitleKey: 'hero_svcThermalSub', ctaKey: 'hero_svcThermalCta',
   },
   {
     // wood log splitter for tribal communities in Sikkim
-    id: 'research-and-development', image: '/images/home-hero/service-research.webp', position: '72% 50%',
+    id: 'research-and-development', image: '/images/home-hero/service-research.webp', position: 'right center',
     titleKeys: ['hero_svcRndTitle1', 'hero_svcRndTitle2'], subtitleKey: 'hero_svcRndSub', ctaKey: 'hero_svcRndCta',
   },
   {
-    id: 'solar-water-heater', image: '/images/home-hero/service-water-heater.webp', position: '78% 50%',
+    id: 'solar-water-heater', image: '/images/home-hero/service-water-heater.webp', position: 'right center',
     titleKeys: ['hero_svcSwhTitle1', 'hero_svcSwhTitle2'], subtitleKey: 'hero_svcSwhSub', ctaKey: 'hero_svcSwhCta',
   },
 ];
@@ -87,6 +87,7 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
       <PageHero
         breadcrumb={false}
         focus={1}
+        interval={3000}
         slidesLabel={t('hero_servicesLabel')}
         slides={HERO_SERVICES.map((svc) => {
           const node = CATALOG.find(n => n.id === svc.id);

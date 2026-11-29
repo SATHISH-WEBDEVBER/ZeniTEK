@@ -759,7 +759,7 @@ main section.divider-full:not(section section):not([class*="rounded"]):not(.no-d
 
 .hero-progress {
   transform-origin: 0 50%;
-  animation: heroProgress var(--hero-interval, 7s) linear both;
+  animation: heroProgress var(--hero-interval, 3s) linear both;
 }
 
 .hero-title span:not(.hero-word) {
@@ -767,14 +767,12 @@ main section.divider-full:not(section section):not([class*="rounded"]):not(.no-d
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* the first photo settles in as the page opens; each later slide settles as it fades in */
+  /* each slide fades smoothly without zooming/cropping the image edges */
   .hero-slide {
-    scale: 1.04;
-    transition: opacity 1.1s var(--ease-soft), scale 1.8s var(--ease-premium);
-    animation: heroPhotoIn 1.6s var(--ease-premium) backwards;
+    transition: opacity 1.1s var(--ease-soft);
   }
   .hero-slide.is-active {
-    scale: none;
+    opacity: 1;
   }
   .hero-eyebrow {
     animation: heroFadeIn 0.7s var(--ease-premium) both;
