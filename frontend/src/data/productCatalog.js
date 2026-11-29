@@ -57,11 +57,10 @@ export const CATALOG = [
       box('dryer-6', '6 sq.ft', 'sundry-6', 'cat_dryer6'),
       box('dryer-12', '12 sq.ft', 'sundry-12', 'cat_dryer12'),
       box('dryer-50', '50 sq.ft', 'sundry-50', 'cat_dryer50'),
-      tunnel('tunnel-d1210-150', 'D1210 – 150', 'soldry-1210-150', 'cat_d1210_150Short'),
-      tunnel('tunnel-d1210-300', 'D1210 – 300', 'soldry-1210-300', 'cat_d1210_300Short'),
-      tunnel('tunnel-h2008-250', 'H2008 – 250', 'soldry-2008-250', 'cat_h2008_250Short'),
-      tunnel('tunnel-h2008-1000', 'H2008 – 1000', 'soldry-modular-1000', 'cat_h2008_1000Short'),
-      tunnel('tunnel-p1709-200', 'P1709 – 200', 'soldry-1709-200', 'cat_p1709_200Short'),
+      tunnel('tunnel-d1210-150', 'D1210', 'soldry-1210-150', 'cat_d1210_150Short'),
+      tunnel('tunnel-h2008-250', 'H2008', 'soldry-2008-250', 'cat_h2008_250Short'),
+      tunnel('tunnel-p1709-200', 'P1709', 'soldry-1709-200', 'cat_p1709_200Short'),
+      tunnel('tunnel-h2008-1000', 'H2830', 'soldry-modular-1000', 'cat_h2008_1000Short'),
     ]
   },
   {

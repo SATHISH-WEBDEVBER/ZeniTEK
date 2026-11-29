@@ -163,11 +163,11 @@ export default function AboutUsPage({ onOpenQuoteModal }) {
     },
     {
       id: 4,
-      title: "192 Sq.m Commercial Solar Tunnel Dryer",
+      title: "192 Sq.m Commercial D-Shape Solar Dryer",
       category: "agri",
       location: "Chhattisgarh, India",
       client: "SELCO Foundation, Bangalore",
-      desc: "Turnkey design, fabrication, and installation of a 192 sq.m industrial solar tunnel dryer for clean agricultural food processing.",
+      desc: "Turnkey design, fabrication, and installation of a 192 sq.m industrial D-shape solar dryer for clean agricultural food processing.",
       image: "/images/gallery/photo-04.webp",
       badge: "Agricultural Processing",
       tag: "Agri-Solar"
@@ -256,7 +256,7 @@ export default function AboutUsPage({ onOpenQuoteModal }) {
     },
     {
       name: "SELCO Foundation",
-      detail: "Solar Tunnel Dryers & Paddy Transplanters",
+      detail: "D-Shape Solar Dryers & Paddy Transplanters",
       tag: "Social Innovation",
       logo: "/images/clients/selco-foundation.webp"
     },

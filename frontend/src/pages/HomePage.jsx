@@ -54,7 +54,7 @@ const dryingApplications = [
     titleKey: 'apps_c3Title',
     descKey: 'apps_c3Desc',
     image: '/images/applications/spices-roots.webp',
-    alt: 'Turmeric, ginger and root spices drying inside a solar tunnel dryer',
+    alt: 'Turmeric, ginger and root spices drying inside a D-shape solar dryer',
   },
   {
     titleKey: 'apps_c4Title',
@@ -328,7 +328,7 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
               />
               <img
                 src="/images/gallery/photo-19.webp"
-                alt="ZeniTEK solar tunnel dryer among palm trees"
+                alt="ZeniTEK D-shape solar dryer among palm trees"
                 loading="lazy"
                 className="w-full h-64 sm:h-80 object-cover rounded-2xl shadow-md mt-8"
               />

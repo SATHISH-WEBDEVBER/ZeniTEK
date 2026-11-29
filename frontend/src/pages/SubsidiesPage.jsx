@@ -10,7 +10,7 @@ import IconTile from '../components/IconTile';
 import { smoothScrollTo } from '../motion/core';
 import { SUBSIDY_CATEGORIES, TUNNEL_MODELS, PRICES, estimate, inr, num } from '../data/subsidyData';
 
-// Subsidies: the government subsidy for ZeniTEK solar tunnel dryers, from ZeniTEK's subsidy sheets
+// Subsidies: the government subsidy for ZeniTEK D-shape solar dryers, from ZeniTEK's subsidy sheets
 // (A.E.D. rates). This is the only page of the site that talks about subsidies.
 //   1. hero  2. the two subsidy limits  3. calculator  4. cost tables of the five sizes
 //   5. optional items  6. documents and notes  7. how ZeniTEK helps  8. call to action
@@ -18,7 +18,7 @@ import { SUBSIDY_CATEGORIES, TUNNEL_MODELS, PRICES, estimate, inr, num } from '.
 const HERO_IMAGE = '/images/products/solar-dryer/tunnel-h2008-1000/tunnel-h2008-1000-01.webp';
 const PROCESS_IMAGE = '/images/gallery/photo-41.webp';
 const CTA_IMAGE = '/images/gallery/photo-02.webp';
-const WHATSAPP = `https://wa.me/918098613422?text=${encodeURIComponent('Hello ZeniTEK team, I would like help with the government subsidy for a solar tunnel dryer.')}`;
+const WHATSAPP = `https://wa.me/918098613422?text=${encodeURIComponent('Hello ZeniTEK team, I would like help with the government subsidy for a D-shape solar dryer.')}`;
 
 const CATEGORY_ICONS = { priority: Users, other: User };
 const STEP_ICONS = [FileText, ClipboardList, Landmark, Wrench, BadgeCheck];
@@ -131,7 +131,7 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
   const subsidyShare = result.total ? Math.round((result.subsidy / result.total) * 100) : 0;
 
   const quote = () => onOpenQuoteModal({
-    capacityNeeded: `Solar Tunnel Dryer – Model ${model.n} (${sizeText(model)}, ${model.area} sq.ft)`,
+    capacityNeeded: `D-Shape Solar Dryer – Model ${model.n} (${sizeText(model)}, ${model.area} sq.ft)`,
     message: [
       `Subsidy estimate for Model ${model.n} (${sizeText(model)}, ${model.area} sq.ft)`,
       withItems
@@ -152,7 +152,7 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
         subtitle={t('sub_heroSub')}
         actions={[
           { label: t('sub_heroCalc'), href: '#calculator', onClick: scrollTo('calculator'), icon: Calculator },
-          { label: t('getQuote'), onClick: () => onOpenQuoteModal({ capacityNeeded: 'Solar Tunnel Dryer (subsidy)' }), icon: MessageSquareQuote },
+          { label: t('getQuote'), onClick: () => onOpenQuoteModal({ capacityNeeded: 'D-Shape Solar Dryer (subsidy)' }), icon: MessageSquareQuote },
         ]}
         stats={[
           { value: '50%', label: t('sub_who50') },
@@ -528,7 +528,7 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => onOpenQuoteModal({ capacityNeeded: 'Subsidy Consultation', message: 'I want a free telephone consultation regarding the government subsidy for a solar tunnel dryer.' })}
+                  onClick={() => onOpenQuoteModal({ capacityNeeded: 'Subsidy Consultation', message: 'I want a free telephone consultation regarding the government subsidy for a D-shape solar dryer.' })}
                   className="px-6 py-3 bg-[#1A822B] hover:bg-[#166A26] text-white font-extrabold rounded-xl transition-colors cursor-pointer"
                 >
                   {t('sections_freeConsult')}

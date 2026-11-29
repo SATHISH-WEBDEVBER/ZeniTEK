@@ -36,11 +36,11 @@ const MODELS = [
     id: 'tunnel-solar-dryer',
     categoryKey: 'showcase_catDryers',
     nameKey: 'showcase_tunnelName',
-    modelCode: 'D1210 · H2008 · P1709',
+    modelCode: 'D1210 · H2008 · P1709 · H2830',
     descKey: 'showcase_tunnelDesc',
     icon: Warehouse,
     path: '/solar-dryer-models/soldry-1210-150',
-    quoteLabel: 'Tunnel Solar Dryer (150 to 1,000 sq.ft)',
+    quoteLabel: 'D-Shape Solar Dryer (150 to 1,000 sq.ft)',
     photos: [
       { src: '/images/products/solar-dryer/tunnel-d1210-150/tunnel-d1210-150-01.webp', position: '50% 50%' },
       { src: '/images/products/solar-dryer/tunnel-d1210-300/tunnel-d1210-300-01.webp', position: '50% 50%' },

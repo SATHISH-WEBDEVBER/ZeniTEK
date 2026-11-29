@@ -4,7 +4,7 @@ export const brochures = [
   {
     id: 'solar-dryer',
     cover: '/images/gallery/photo-34.webp',
-    coverAlt: 'ZeniTEK commercial polycarbonate tunnel solar dryer with solar panel in green fields',
+    coverAlt: 'ZeniTEK commercial polycarbonate D-shape solar dryer with solar panel in green fields',
     title: 'Solar Dryer Technical Brochure',
     subtitle: 'Commercial Polyhouse (10 Pages)',
     url: '/brochures/zenitek-solar-dryer-brochure.pdf',

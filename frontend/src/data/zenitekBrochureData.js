@@ -140,18 +140,18 @@ export const officialDryerModels = [
     compatibleCrops: ["Copra / Coconut", "Turmeric Fingers", "Red Chillies", "Herbal Leaves", "Ginger", "Fish & Shrimp", "Flower Petals"]
   },
 
-  // 4. SOLDRY 1210 - 150
+  // 4. D1210
   {
     id: "soldry-1210-150",
-    modelCode: "SOLDRY 1210 - 150",
-    name: "SOLDRY 1210 - 150 Tunnel Type Solar Dryer",
-    category: "Commercial Tunnel Solar Dryer",
+    modelCode: "D1210",
+    name: "D1210 D-Shape Solar Dryer",
+    category: "Commercial D-Shape Solar Dryer",
     tier: "Commercial Large Scale",
-    badge: "Most Popular Tunnel",
+    badge: "Most Popular D-Shape",
     targetAudience: "Progressive Farmers, FPOs, Agri-Exporters & Co-operatives",
     tagline: "Sustainable Drying Solution for a Healthier Tomorrow • Tray Drying Specialist",
     imageUrl: "/images/gallery/photo-04.webp",
-    imageAlt: "ZeniTEK SOLDRY 1210-150 polycarbonate tunnel solar dryer with rooftop solar panel on a concrete plinth",
+    imageAlt: "ZeniTEK D1210 polycarbonate D-shape solar dryer with rooftop solar panel on a concrete plinth",
     realProductPhoto: "/images/gallery/photo-04.webp",
     gallery: [
       "/images/gallery/photo-04.webp",
@@ -176,7 +176,7 @@ export const officialDryerModels = [
     controller: "PLC with 4\" touchscreen HMI & dual inside/outside temp & humidity sensors",
     recommendedUsage: "Tray Drying (Taller 10 ft profile gives comfortable walk-in internal access)",
     paybackPeriod: "6 to 8 Months",
-    description: "The benchmark commercial walk-in polyhouse solar tunnel dryer. Features 10 ft center clearance, 9 mobile trolleys with 36 SS304 food-grade perforated trays, industrial PLC touch automation, and Victron MPPT solar management.",
+    description: "The benchmark commercial walk-in polyhouse D-shape solar dryer. Features 10 ft center clearance, 9 mobile trolleys with 36 SS304 food-grade perforated trays, industrial PLC touch automation, and Victron MPPT solar management.",
     keyFeatures: [
       "Precision CNC folded GI steel structure with 6mm double-walled UV polycarbonate glazing",
       "Air-tight and water-proof EPDM rubber beadings with aluminium profile locks",
@@ -188,18 +188,18 @@ export const officialDryerModels = [
     compatibleCrops: ["Copra / Coconut", "Turmeric", "Cardamom & Pepper", "Moringa", "Sago & Tapioca", "Fish", "Seeds"]
   },
 
-  // 5. SOLDRY 1709 - 200
+  // 5. P1709
   {
     id: "soldry-1709-200",
-    modelCode: "SOLDRY 1709 - 200",
-    name: "SOLDRY 1709 - 200 Inverted Parabolic Tunnel Solar Dryer",
-    category: "Commercial Tunnel Solar Dryer",
+    modelCode: "P1709",
+    name: "P1709 Inverted Parabolic D-Shape Solar Dryer",
+    category: "Commercial D-Shape Solar Dryer",
     tier: "Commercial Large Scale",
     badge: "Tray + Floor Hybrid",
     targetAudience: "Agri-Processors, Masala Manufacturers & Large Farm Clusters",
     tagline: "Smart Drying for a Healthier Tomorrow • Balanced Profile (200 Sq.ft)",
     imageUrl: "/images/gallery/photo-21.webp",
-    imageAlt: "ZeniTEK SOLDRY 1709-200 inverted parabolic tunnel solar dryer with solar panel and exhaust vents",
+    imageAlt: "ZeniTEK P1709 inverted parabolic D-shape solar dryer with solar panel and exhaust vents",
     realProductPhoto: "/images/gallery/photo-21.webp",
     gallery: [
       "/images/gallery/photo-21.webp",
@@ -224,7 +224,7 @@ export const officialDryerModels = [
     controller: "PLC with 4\" touchscreen HMI & dual temp/humidity sensors",
     recommendedUsage: "Tray Drying + Floor Drying (Balanced profile providing increased floor area)",
     paybackPeriod: "6 to 8 Months",
-    description: "Aerodynamic inverted parabolic solar tunnel dryer offering a wider 17 ft front footprint. Perfectly balances trolley-tray drying with floor bed spreading for versatile mixed-crop operations.",
+    description: "Aerodynamic inverted parabolic D-shape solar dryer offering a wider 17 ft front footprint. Perfectly balances trolley-tray drying with floor bed spreading for versatile mixed-crop operations.",
     keyFeatures: [
       "17 ft wide inverted parabolic arch provides 200 sq.ft floor area with 9 ft center height",
       "Accommodates 9 tray trolleys (36 trays) plus dedicated floor space for bulk spreading",
@@ -236,18 +236,18 @@ export const officialDryerModels = [
     compatibleCrops: ["Masala Ingredients", "Red Chillies", "Paddy & Grains", "Turmeric Rhizomes", "Cut Fruits", "Copra"]
   },
 
-  // 6. SOLDRY 2008 - 250
+  // 6. H2008
   {
     id: "soldry-2008-250",
-    modelCode: "SOLDRY 2008 - 250",
-    name: "SOLDRY 2008 - 250 Wide Profile Tunnel Solar Dryer",
-    category: "Commercial Tunnel Solar Dryer",
+    modelCode: "H2008",
+    name: "H2008 Wide Profile D-Shape Solar Dryer",
+    category: "Commercial D-Shape Solar Dryer",
     tier: "Commercial Large Scale",
     badge: "Maximum Floor Area",
     targetAudience: "Bulk Grain, Seed, Chilli & Copra Producers",
     tagline: "Wider & Lower Profile Maximizes Usable Floor Area • Floor Drying Specialist",
     imageUrl: "/images/gallery/photo-43.webp",
-    imageAlt: "ZeniTEK SOLDRY 2008-250 wide, low-profile tunnel solar dryer on a raised concrete base",
+    imageAlt: "ZeniTEK H2008 wide, low-profile D-shape solar dryer on a raised concrete base",
     realProductPhoto: "/images/gallery/photo-43.webp",
     gallery: [
       "/images/gallery/photo-43.webp",
@@ -282,18 +282,18 @@ export const officialDryerModels = [
     compatibleCrops: ["Whole Coconuts / Copra", "Turmeric Rhizomes", "Paddy & Pulses", "Oil Seeds", "Chilli", "Coffee Cherries"]
   },
 
-  // 7. SOLDRY 1210 - 300
+  // 7. D1210 (High-Capacity)
   {
     id: "soldry-1210-300",
-    modelCode: "SOLDRY 1210 - 300",
-    name: "SOLDRY 1210 - 300 High-Capacity Tunnel Solar Dryer",
-    category: "Commercial Tunnel Solar Dryer",
+    modelCode: "D1210",
+    name: "D1210 High-Capacity D-Shape Solar Dryer",
+    category: "Commercial D-Shape Solar Dryer",
     tier: "Commercial Large Scale",
     badge: "72 Trays Commercial",
     targetAudience: "Commercial Food Exporters, Large FPOs & Processing Clusters",
     tagline: "Dry • Preserve • Add Value Naturally — 300 Sq.ft Floor, 450 Sq.ft Trays",
     imageUrl: "/images/gallery/photo-12.webp",
-    imageAlt: "ZeniTEK SOLDRY 1210-300 long polycarbonate tunnel solar dryer with solar panel on an elevated foundation",
+    imageAlt: "ZeniTEK D1210 long polycarbonate D-shape solar dryer with solar panel on an elevated foundation",
     realProductPhoto: "/images/gallery/photo-12.webp",
     gallery: [
       "/images/gallery/photo-12.webp",
@@ -330,18 +330,18 @@ export const officialDryerModels = [
     compatibleCrops: ["Red Chillies", "Turmeric Fingers", "Moringa Powder", "Copra", "Ginger", "Fish", "Flowers", "Vegetables"]
   },
 
-  // 8. MODULAR SCALABLE UP TO 1000 SQ.FT
+  // 8. H2830 (MODULAR SCALABLE UP TO 1000 SQ.FT)
   {
     id: "soldry-modular-1000",
-    modelCode: "SOLDRY 1000 MODULAR",
-    name: "SOLDRY Modular & Scalable Commercial Solar Polyhouse",
-    category: "Commercial Tunnel Solar Dryer",
+    modelCode: "H2830",
+    name: "H2830 Modular & Scalable D-Shape Solar Dryer",
+    category: "Commercial D-Shape Solar Dryer",
     tier: "Commercial Large Scale",
     badge: "Scalable to 1,000 Sq.ft",
     targetAudience: "Mega Exporters, Corporate Agri-Farms & Government Processing Hubs",
     tagline: "Scalable Length up to 53 ft • Floor Area up to 1,000 Sq.ft",
     imageUrl: "/images/gallery/photo-45.webp",
-    imageAlt: "Long modular ZeniTEK SOLDRY tunnel solar dryer installed in an open field",
+    imageAlt: "Long modular ZeniTEK H2830 D-shape solar dryer installed in an open field",
     realProductPhoto: "/images/gallery/photo-45.webp",
     gallery: [
       "/images/gallery/photo-45.webp",
@@ -434,7 +434,7 @@ export const workingPrincipleSteps = [
 // Profile Comparison Data (from Page 3 of PDF)
 export const profileComparisonData = [
   {
-    model: "SOLDRY 1210 - 150",
+    model: "D1210",
     frontWidth: "12.5 ft",
     centreHeight: "10 ft",
     floorArea: "150 sq.ft",
@@ -444,7 +444,7 @@ export const profileComparisonData = [
     suitableArrangement: "9 Trolleys with 36 SS304 Trays (225 sq.ft tray drying area)"
   },
   {
-    model: "SOLDRY 1709 - 200",
+    model: "P1709",
     frontWidth: "17 ft",
     centreHeight: "9 ft",
     floorArea: "200 sq.ft",
@@ -454,7 +454,7 @@ export const profileComparisonData = [
     suitableArrangement: "9 Trolleys (36 Trays) + Dedicated Floor Bed Spreading Area"
   },
   {
-    model: "SOLDRY 2008 - 250",
+    model: "H2008",
     frontWidth: "20 ft",
     centreHeight: "8 ft",
     floorArea: "250 sq.ft",

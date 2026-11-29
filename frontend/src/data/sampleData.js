@@ -104,7 +104,7 @@ export const sampleGalleryItems = [
     location: "Komarapalayam, Tamil Nadu",
     modelName: "SOLDRY 1210 - 150",
     imageUrl: "/images/gallery/photo-04.webp",
-    caption: "Walk-in polyhouse solar tunnel dryer with 9 trolleys and 36 SS304 trays for commercial drying."
+    caption: "Walk-in polyhouse D-shape solar dryer with 9 trolleys and 36 SS304 trays for commercial drying."
   },
   {
     id: "g2",

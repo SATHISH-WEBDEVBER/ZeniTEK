@@ -57,7 +57,7 @@ export const projectGalleryData = [
     "mapRef": "Locality",
     "image": "/images/projects/project-04.webp",
     "produceImage": "/images/projects/project-04-produce.webp",
-    "description": "High-efficiency 1208 - 300 walk-in polyhouse solar tunnel dryer installed in Pollachi coconut belt, producing Grade-1 White Copra with zero sulfur/dust."
+    "description": "High-efficiency 1208 - 300 walk-in polyhouse D-shape solar dryer installed in Pollachi coconut belt, producing Grade-1 White Copra with zero sulfur/dust."
   },
   {
     "id": "05",
@@ -66,13 +66,13 @@ export const projectGalleryData = [
     "town": "Chikkaballapur",
     "state": "Karnataka",
     "year": 2024,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Moringa leaves for value addition",
     "category": "Business",
     "mapRef": "Locality",
     "image": "/images/projects/project-05.webp",
     "produceImage": "/images/projects/project-05-produce.webp",
-    "description": "D1210 - 300 commercial solar dryer installed in Chikkaballapur, Karnataka for high-retention moringa leaf drying and export value addition."
+    "description": "D1210 commercial solar dryer installed in Chikkaballapur, Karnataka for high-retention moringa leaf drying and export value addition."
   },
   {
     "id": "06",
@@ -81,14 +81,14 @@ export const projectGalleryData = [
     "town": "Mulbagal",
     "state": "Karnataka",
     "year": 2024,
-    "dryerCode": "D1210 - 450",
+    "dryerCode": "D1210",
     "application": "Tomato, herbal leaves and multiple crops",
     "category": "Farm business",
     "mapRef": "Locality",
     "image": "/images/projects/project-06.webp",
     "interiorImage": "/images/projects/project-06-interior.webp",
     "produceImage": "/images/projects/project-06-produce.webp",
-    "description": "Large D1210 - 450 walk-in solar tunnel dryer with interior tiered stainless steel drying racks in Mulbagal, Karnataka for commercial tomato and herb processing."
+    "description": "Large D1210 walk-in D-shape solar dryer with interior tiered stainless steel drying racks in Mulbagal, Karnataka for commercial tomato and herb processing."
   },
   {
     "id": "07",
@@ -97,13 +97,13 @@ export const projectGalleryData = [
     "town": "Sirsi",
     "state": "Karnataka",
     "year": 2025,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Areca nut",
     "category": "Business",
     "mapRef": "Locality",
     "image": "/images/projects/project-07.webp",
     "produceImage": "/images/projects/project-07-produce.webp",
-    "description": "D1210 - 300 solar thermal polyhouse installation in Sirsi, Uttara Kannada for rapid, mold-free areca nut (betel nut) processing."
+    "description": "D1210 solar thermal polyhouse installation in Sirsi, Uttara Kannada for rapid, mold-free areca nut (betel nut) processing."
   },
   {
     "id": "08",
@@ -112,13 +112,13 @@ export const projectGalleryData = [
     "town": "Haveri",
     "state": "Karnataka",
     "year": 2025,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Moringa leaves and multiple crops",
     "category": "Farm business",
     "mapRef": "Locality",
     "image": "/images/projects/project-08.webp",
     "produceImage": "/images/projects/project-08-produce.webp",
-    "description": "Farm business D1210 - 300 solar installation in Haveri, Karnataka delivering clean, dust-free dehydration for moringa leaves and local horticulture crops."
+    "description": "Farm business D1210 solar installation in Haveri, Karnataka delivering clean, dust-free dehydration for moringa leaves and local horticulture crops."
   },
   {
     "id": "09",
@@ -127,13 +127,13 @@ export const projectGalleryData = [
     "town": "Salem",
     "state": "Tamil Nadu",
     "year": 2025,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Coconut / copra",
     "category": "Business",
     "mapRef": "Locality",
     "image": "/images/projects/project-09.webp",
     "produceImage": "/images/projects/project-09-produce.webp",
-    "description": "Commercial D1210 - 300 solar polyhouse in Vazhapady, Salem district ensuring year-round rainproof coconut and copra processing."
+    "description": "Commercial D1210 solar polyhouse in Vazhapady, Salem district ensuring year-round rainproof coconut and copra processing."
   },
   {
     "id": "10",
@@ -142,13 +142,13 @@ export const projectGalleryData = [
     "town": "Kotagiri",
     "state": "Tamil Nadu",
     "year": 2025,
-    "dryerCode": "D1210 - 150",
+    "dryerCode": "D1210",
     "application": "Amla, jackfruit, grains and hill-grown produce",
     "category": "Women's self-help group business",
     "mapRef": "Approx. Kotagiri",
     "image": "/images/projects/project-10.webp",
     "produceImage": "/images/projects/project-10-produce.webp",
-    "description": "D1210 - 150 solar polyhouse unit empowering tribal women's self-help groups in Banagudi, Kotagiri to dehydrate wild amla, jackfruit, and hill grains."
+    "description": "D1210 solar polyhouse unit empowering tribal women's self-help groups in Banagudi, Kotagiri to dehydrate wild amla, jackfruit, and hill grains."
   },
   {
     "id": "11",
@@ -157,13 +157,13 @@ export const projectGalleryData = [
     "town": "Kotagiri",
     "state": "Tamil Nadu",
     "year": 2025,
-    "dryerCode": "D1210 - 150",
+    "dryerCode": "D1210",
     "application": "Amla, jackfruit, grains and hill-grown produce",
     "category": "Women's self-help group business",
     "mapRef": "Approx. Kotagiri",
     "image": "/images/projects/project-11.webp",
     "produceImage": "/images/projects/project-11-produce.webp",
-    "description": "D1210 - 150 installation at Bangalapadikai, Nilgiris supporting women micro-entrepreneurs producing value-added organic hill produce and amla."
+    "description": "D1210 installation at Bangalapadikai, Nilgiris supporting women micro-entrepreneurs producing value-added organic hill produce and amla."
   },
   {
     "id": "12",
@@ -172,13 +172,13 @@ export const projectGalleryData = [
     "town": "Trichy",
     "state": "Tamil Nadu",
     "year": 2025,
-    "dryerCode": "D1210 - 100",
+    "dryerCode": "D1210",
     "application": "Moringa leaves for value addition",
     "category": "Business",
     "mapRef": "Locality",
     "image": "/images/projects/project-12.webp",
     "produceImage": "/images/projects/project-12-produce.webp",
-    "description": "D1210 - 100 compact polyhouse solar dryer installed near SRM University, Trichy for commercial green moringa powder production."
+    "description": "D1210 compact polyhouse solar dryer installed near SRM University, Trichy for commercial green moringa powder production."
   },
   {
     "id": "13",
@@ -187,13 +187,13 @@ export const projectGalleryData = [
     "town": "Erode",
     "state": "Tamil Nadu",
     "year": 2025,
-    "dryerCode": "P1709 - 200",
+    "dryerCode": "P1709",
     "application": "Ingredients for ready-made masala",
     "category": "Business",
     "mapRef": "Approx. locality match",
     "image": "/images/projects/project-13.webp",
     "produceImage": "/images/projects/project-13-produce.webp",
-    "description": "P1709 - 200 solar thermal dryer in Kombupalayam, Erode dehydrating specialty spices, coriander, and ingredients for ready-made masala."
+    "description": "P1709 solar thermal dryer in Kombupalayam, Erode dehydrating specialty spices, coriander, and ingredients for ready-made masala."
   },
   {
     "id": "14",
@@ -202,13 +202,13 @@ export const projectGalleryData = [
     "town": "Dindigul",
     "state": "Tamil Nadu",
     "year": 2025,
-    "dryerCode": "H2008 - 250",
+    "dryerCode": "H2008",
     "application": "Oil seeds, vegetables, herbs, grapes and multiple crops",
     "category": "Business",
     "mapRef": "Approx. Chinnalapatti",
     "image": "/images/projects/project-14.webp",
     "produceImage": "/images/projects/project-14-produce.webp",
-    "description": "H2008 - 250 commercial polyhouse dryer in Kalikkampatti, Dindigul district processing oil seeds, grapes, vegetables, and medicinal herbs."
+    "description": "H2008 commercial polyhouse dryer in Kalikkampatti, Dindigul district processing oil seeds, grapes, vegetables, and medicinal herbs."
   },
   {
     "id": "15",
@@ -217,13 +217,13 @@ export const projectGalleryData = [
     "town": "Nagpur",
     "state": "Maharashtra",
     "year": 2026,
-    "dryerCode": "D1210 - 150",
+    "dryerCode": "D1210",
     "application": "Hibiscus, butterfly pea and other flowers",
     "category": "Business",
     "mapRef": "Approx. Nagpur",
     "image": "/images/projects/project-15.webp",
     "produceImage": "/images/projects/project-15-produce.webp",
-    "description": "D1210 - 150 solar floral dryer in Kusumdhara, Nagpur, Maharashtra preserving vibrant natural colors and petals in hibiscus, butterfly pea, and edible flowers."
+    "description": "D1210 solar floral dryer in Kusumdhara, Nagpur, Maharashtra preserving vibrant natural colors and petals in hibiscus, butterfly pea, and edible flowers."
   },
   {
     "id": "16",
@@ -232,13 +232,13 @@ export const projectGalleryData = [
     "town": "Sathyamangalam",
     "state": "Tamil Nadu",
     "year": 2026,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Amla, jackfruit, grains and hill-grown produce",
     "category": "Women's self-help group business",
     "mapRef": "Approx. Kadambur area",
     "image": "/images/projects/project-16.webp",
     "produceImage": "/images/projects/project-16-produce.webp",
-    "description": "D1210 - 300 hill-region solar dryer in Kadambur, Sathyamangalam hills supporting tribal women SHGs in value-adding wild forest produce."
+    "description": "D1210 hill-region solar dryer in Kadambur, Sathyamangalam hills supporting tribal women SHGs in value-adding wild forest produce."
   },
   {
     "id": "17",
@@ -247,13 +247,13 @@ export const projectGalleryData = [
     "town": "Chikkaballapur",
     "state": "Karnataka",
     "year": 2026,
-    "dryerCode": "D1210 - 150",
+    "dryerCode": "D1210",
     "application": "Oil seeds, grapes and multiple crops",
     "category": "Business",
     "mapRef": "Approx. Chikkaballapur",
     "image": "/images/projects/project-17.webp",
     "produceImage": "/images/projects/project-17-produce.webp",
-    "description": "D1210 - 150 solar dryer in Manchenahalli, Chikkaballapur, Karnataka for high-grade raisin drying and local oilseed processing."
+    "description": "D1210 solar dryer in Manchenahalli, Chikkaballapur, Karnataka for high-grade raisin drying and local oilseed processing."
   },
   {
     "id": "18",
@@ -262,13 +262,13 @@ export const projectGalleryData = [
     "town": "Raichur",
     "state": "Karnataka",
     "year": 2026,
-    "dryerCode": "P1709 - 200",
+    "dryerCode": "P1709",
     "application": "Multiple crops",
     "category": "Business",
     "mapRef": "Locality",
     "image": "/images/projects/project-18.webp",
     "produceImage": "/images/projects/project-18-produce.webp",
-    "description": "P1709 - 200 solar polyhouse in Raichur, Karnataka for multi-crop commercial drying with high thermal efficiency."
+    "description": "P1709 solar polyhouse in Raichur, Karnataka for multi-crop commercial drying with high thermal efficiency."
   },
   {
     "id": "19",
@@ -277,13 +277,13 @@ export const projectGalleryData = [
     "town": "Gohpur",
     "state": "Assam",
     "year": 2026,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Chilli and regional agricultural produce",
     "category": "Business",
     "mapRef": "Approx. Gohpur",
     "image": "/images/projects/project-19.webp",
     "produceImage": "/images/projects/project-19-produce.webp",
-    "description": "D1210 - 300 industrial polyhouse solar dryer in Gohpur, Assam operating effectively under Northeast monsoon conditions for King Chilli and regional crops."
+    "description": "D1210 industrial polyhouse solar dryer in Gohpur, Assam operating effectively under Northeast monsoon conditions for King Chilli and regional crops."
   },
   {
     "id": "20",
@@ -292,13 +292,13 @@ export const projectGalleryData = [
     "town": "Thoothukudi",
     "state": "Tamil Nadu",
     "year": 2026,
-    "dryerCode": "H2008 - 1000",
+    "dryerCode": "H2830",
     "application": "Fish",
     "category": "Business",
     "mapRef": "Approx. Thoothukudi",
     "image": "/images/projects/project-20.webp",
     "produceImage": "/images/projects/project-20-produce.webp",
-    "description": "Massive H2008 - 1000 industrial hygienic seafood dryer in Perurani, Thoothukudi coastal belt for clean, fly-free, 100% solar dried fish production."
+    "description": "Massive H2830 industrial hygienic seafood dryer in Perurani, Thoothukudi coastal belt for clean, fly-free, 100% solar dried fish production."
   },
   {
     "id": "21",
@@ -307,13 +307,13 @@ export const projectGalleryData = [
     "town": "Aizawl",
     "state": "Mizoram",
     "year": 2026,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Chilli, ginger, turmeric and regional produce",
     "category": "Business",
     "mapRef": "Approx. village reference",
     "image": "/images/projects/project-21.webp",
     "produceImage": "/images/projects/project-21-produce.webp",
-    "description": "D1210 - 300 high-elevation solar polyhouse in Sailulak, Mizoram preserving high curcumin turmeric, bird's eye chilli, and organic ginger."
+    "description": "D1210 high-elevation solar polyhouse in Sailulak, Mizoram preserving high curcumin turmeric, bird's eye chilli, and organic ginger."
   },
   {
     "id": "22",
@@ -322,13 +322,13 @@ export const projectGalleryData = [
     "town": "Bangarapet",
     "state": "Karnataka",
     "year": 2026,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Mushroom, areca nut, copra, amla and other produce",
     "category": "Business",
     "mapRef": "Approx. Bangarapet",
     "image": "/images/projects/project-22.webp",
     "produceImage": "/images/projects/project-22-produce.webp",
-    "description": "D1210 - 300 commercial solar dryer in Sakkanahalli, Bangarapet, Karnataka designed for high-value mushroom, areca nut, and copra drying."
+    "description": "D1210 commercial solar dryer in Sakkanahalli, Bangarapet, Karnataka designed for high-value mushroom, areca nut, and copra drying."
   },
   {
     "id": "23",
@@ -337,13 +337,13 @@ export const projectGalleryData = [
     "town": "Aizawl",
     "state": "Mizoram",
     "year": 2026,
-    "dryerCode": "D1210 - 300",
+    "dryerCode": "D1210",
     "application": "Chilli, ginger, turmeric and regional produce",
     "category": "Business",
     "mapRef": "Approx. village reference",
     "image": "/images/projects/project-23.webp",
     "produceImage": "/images/projects/project-23-produce.webp",
-    "description": "D1210 - 300 solar greenhouse tunnel dryer in Khuangthing, Mizoram for organic ginger, turmeric, and Naga chilli processing."
+    "description": "D1210 solar greenhouse tunnel dryer in Khuangthing, Mizoram for organic ginger, turmeric, and Naga chilli processing."
   },
   {
     "id": "24",
@@ -352,13 +352,13 @@ export const projectGalleryData = [
     "town": "Komarapalayam",
     "state": "Tamil Nadu",
     "year": 2026,
-    "dryerCode": "D1210 - 150",
+    "dryerCode": "D1210",
     "application": "Multiple crops for drying-data acquisition",
     "category": "Research & development",
     "mapRef": "Location pending",
     "image": "/images/projects/project-24.webp",
     "produceImage": "/images/projects/project-24-produce.webp",
-    "description": "R&D testing D1210 - 150 solar polyhouse at ZeniTEK Incubation Centre, SSM College of Engineering for live crop drying-data acquisition and thermal testing."
+    "description": "R&D testing D1210 solar polyhouse at ZeniTEK Incubation Centre, SSM College of Engineering for live crop drying-data acquisition and thermal testing."
   },
   {
     "id": "25",
@@ -367,12 +367,12 @@ export const projectGalleryData = [
     "town": "Chintamani",
     "state": "Karnataka",
     "year": 2026,
-    "dryerCode": "D1210 - 150",
+    "dryerCode": "D1210",
     "application": "Multiple crops and regional agricultural produce",
     "category": "Business installation",
     "mapRef": "Locality pin",
     "image": "/images/projects/project-25.webp",
     "produceImage": "/images/projects/project-25-produce.webp",
-    "description": "D1210 - 150 business installation in Chintamani, Karnataka for multi-crop commercial drying and regional agricultural produce."
+    "description": "D1210 business installation in Chintamani, Karnataka for multi-crop commercial drying and regional agricultural produce."
   }
 ];
