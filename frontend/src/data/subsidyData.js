@@ -35,7 +35,7 @@ export function estimate(model, category, { trolleys = 0, trays = 0, heaterKw = 
   const items = trolleys * PRICES.trolley + trays * PRICES.tray + heaterKw * PRICES.heater;
   const total = dryer + items;
   const subsidy = subsidyFor(total, category);
-  return { dryer, total, subsidy, share: total - subsidy, capped: subsidy === category.max && (total * category.percent) / 100 > category.max };
+  return { dryer, total, subsidy, share: Math.max(0, total - subsidy), capped: subsidy === category.max && (total * category.percent) / 100 > category.max };
 }
 
 // Indian digit grouping: 878376 -> "₹8,78,376"

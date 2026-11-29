@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight, MessageCircle, Phone, Users, User, Calculator, MessageSquareQuote, Minus, Plus, Check,
   Layers, Rows3, Boxes, Flame, ScrollText, FileText, MapPinned, Contact, BookOpen, FileCheck2, BadgeCheck,
-  Info, ClipboardList, Landmark, Wrench
+  Info, ClipboardList, Landmark, Wrench, MapPin, Building2, RotateCcw
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import PageHero from '../components/PageHero';
@@ -103,6 +104,7 @@ const sizeText = (m) => `${m.width} × ${m.length} ft`;
 
 export default function SubsidiesPage({ onOpenQuoteModal }) {
   const { t } = useLanguage();
+  const [applicantType, setApplicantType] = useState('tn_farmer');
   const [category, setCategory] = useState(SUBSIDY_CATEGORIES[0]);
   const [model, setModel] = useState(TUNNEL_MODELS[0]);
   const [withItems, setWithItems] = useState(true);
@@ -117,6 +119,11 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
     setWithItems(on);
     if (on && !qty.trolleys && !qty.trays) setQty(q => ({ ...q, trolleys: model.trolleys, trays: model.trays }));
   };
+  const resetToBrochureStandard = () => {
+    setWithItems(true);
+    setQty({ trolleys: model.trolleys, trays: model.trays, heaterKw: 0 });
+  };
+  const isBrochureStandard = withItems && qty.trolleys === model.trolleys && qty.trays === model.trays && qty.heaterKw === 0;
 
   const items = withItems ? qty : {};
   const result = estimate(model, category, items);
@@ -164,6 +171,11 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
       {/* 2. THE TWO LIMITS */}
       <section className="w-full py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF7EC] border border-[#23AC39]/30 text-[#166A26] text-xs font-extrabold uppercase tracking-wider">
+              <MapPin className="w-3.5 h-3.5" /> {t('sub_tnBadge')}
+            </span>
+          </div>
           <SectionTitle title={t('sub_limitsTitle')} subtitle={t('sub_limitsSub')} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {SUBSIDY_CATEGORIES.map((c, i) => {
@@ -196,8 +208,74 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
       {/* 3. CALCULATOR */}
       <section id="calculator" className="w-full py-12 sm:py-16 bg-slate-50 border-y border-slate-200 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FD] border border-[#002DC2]/20 text-[#123B92] text-xs font-extrabold uppercase tracking-wider">
+              <MapPin className="w-3.5 h-3.5 text-[#1A822B]" /> {t('sub_tnBadge')}
+            </span>
+          </div>
           <SectionTitle title={t('sub_calcTitle')} subtitle={t('sub_calcSub')} />
 
+          {/* Applicant type & location gate */}
+          <div className="max-w-4xl mx-auto mb-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div className="text-sm font-bold text-[#123B92] mb-3">{t('sub_q0')}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {[
+                { id: 'tn_farmer', labelKey: 'sub_appTnFarmer', Icon: MapPin },
+                { id: 'other_state', labelKey: 'sub_appOtherState', Icon: User },
+                { id: 'ngo', labelKey: 'sub_appNgo', Icon: Building2 },
+              ].map(({ id, labelKey, Icon }) => {
+                const active = applicantType === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setApplicantType(id)}
+                    className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border-2 text-left text-sm font-bold transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#002DC2] bg-[#F0F4FD] text-[#123B92]'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-[#002DC2]/40'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#002DC2]' : 'text-slate-400'}`} />
+                    <span className="leading-snug">{t(labelKey)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {applicantType !== 'tn_farmer' ? (
+            <div className="max-w-3xl mx-auto bg-white rounded-3xl border border-[#123B92]/15 shadow-lg p-6 sm:p-8 text-center space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#F0F4FD] text-[#002DC2] flex items-center justify-center mx-auto">
+                <Info className="w-6 h-6" />
+              </div>
+              <h3 className="text-2xl font-black text-[#123B92]">{t('sub_restrictedTitle')}</h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                {applicantType === 'ngo' ? t('sub_restrictedNgoDesc') : t('sub_restrictedOtherDesc')}
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenQuoteModal({
+                    capacityNeeded: applicantType === 'ngo' ? 'NGO / Institutional Solar Dryer Enquiry' : 'Solar Dryer Quotation (Outside Tamil Nadu)',
+                    message: applicantType === 'ngo'
+                      ? 'We are an NGO / institution interested in ZeniTEK solar dryers and would like a quotation.'
+                      : 'I am located outside Tamil Nadu and would like a direct quotation for a ZeniTEK solar dryer.',
+                  })}
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1A822B] hover:bg-[#166A26] text-white font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  {t('sub_requestNationwideQuote')} <ArrowRight className="w-4 h-4" />
+                </button>
+                <Link
+                  to="/contact"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl border border-[#002DC2]/30 text-[#002DC2] hover:bg-[#F0F4FD] font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  {t('sub_contactZenitek')}
+                </Link>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-8">
               <Question n={1} label={t('sub_q1')}>
@@ -285,6 +363,22 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
                 </div>
               </div>
               <div className="p-6 space-y-4" aria-live="polite">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
+                    isBrochureStandard ? 'bg-[#EAF7EC] text-[#166A26]' : 'bg-amber-50 text-amber-800 border border-amber-200'
+                  }`}>
+                    {isBrochureStandard ? t('sub_stdEstimateBadge') : t('sub_customEstimateBadge')}
+                  </span>
+                  {!isBrochureStandard && (
+                    <button
+                      type="button"
+                      onClick={resetToBrochureStandard}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#002DC2] hover:underline cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" /> {t('sub_resetBrochureStd')}
+                    </button>
+                  )}
+                </div>
                 <dl className="space-y-2 text-sm">
                   {lines.map(l => (
                     <div key={l.label} className="flex items-baseline justify-between gap-3">
@@ -331,6 +425,7 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
               </div>
             </div>
           </div>
+          )}
         </div>
       </section>
 
@@ -483,6 +578,31 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* NATIONWIDE NGOs & INSTITUTIONS */}
+      <section className="w-full pb-12 sm:pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-[#123B92]/15 bg-gradient-to-r from-[#123B92]/[0.04] via-white to-[#23AC39]/[0.06] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#1A822B] bg-[#EAF7EC] px-3 py-1 rounded-full">
+                <Building2 className="w-3.5 h-3.5" /> Pan-India Supply
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#123B92] tracking-tight">{t('sub_ngoTitle')}</h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{t('sub_ngoSub')}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenQuoteModal({
+                capacityNeeded: 'NGO / Institutional Solar Dryer Enquiry',
+                message: 'We are an NGO / institution looking to procure ZeniTEK solar dryers and would like a quotation.',
+              })}
+              className="w-full md:w-auto shrink-0 px-6 py-3.5 bg-[#1A822B] hover:bg-[#166A26] text-white font-extrabold rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            >
+              {t('sub_ngoCta')} <ArrowRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </section>
