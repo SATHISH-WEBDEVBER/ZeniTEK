@@ -657,9 +657,6 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
             zoomDelta={0.5}
             wheelPxPerZoomLevel={90}
             wheelDebounceTime={30}
-            zoomAnimation
-            fadeAnimation
-            markerZoomAnimation
             inertia
             dragging
             touchZoom
