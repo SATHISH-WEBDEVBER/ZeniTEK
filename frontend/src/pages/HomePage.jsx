@@ -186,10 +186,13 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
       </section>
 
 
-      {/* SECTION 6: SOLAR DRYING APPLICATIONS SHOWCASE */}
+      {/* SECTION 6: SOLAR DRYING APPLICATIONS BENTO SHOWCASE */}
       <section className="w-full section-even py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#23AC39]/10 border border-[#23AC39]/25 text-[#1A822B] text-xs font-extrabold uppercase tracking-wider">
+              {t('apps_eyebrow')}
+            </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#123B92] tracking-tight">
               {t('apps_heading')}
             </h2>
@@ -198,33 +201,73 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {dryingApplications.map((item) => (
-              <div
-                key={item.titleKey}
-                className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
+          {(() => {
+            const [featuredApp, ...secondaryApps] = dryingApplications;
+            const spanClasses = [
+              'lg:col-span-3',
+              'lg:col-span-3',
+              'lg:col-span-2',
+              'lg:col-span-2',
+              'sm:col-span-2 lg:col-span-2',
+            ];
+            return (
+              <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-5 items-stretch">
+                {/* Featured Left Card (~40% width on desktop) */}
+                <div className="flex flex-col rounded-3xl overflow-hidden border border-[#123B92]/15 bg-[#123B92] shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group">
+                  <div className="flex-1 bg-slate-100 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={featuredApp.image}
+                      alt={featuredApp.alt}
+                      loading="lazy"
+                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6 sm:p-7 bg-[#123B92] space-y-2.5">
+                    <span className="inline-block w-fit px-3 py-1 rounded-full bg-[#23AC39] !text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                      {t('apps_eyebrow')}
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-black tracking-tight !text-[#4ADE80]">
+                      {t(featuredApp.titleKey)}
+                    </h3>
+                    <p className="text-sm sm:text-base !text-white/95 leading-relaxed">
+                      {t(featuredApp.descKey)}
+                    </p>
+                  </div>
                 </div>
-                <div className="p-5 sm:p-6 space-y-2 flex-1">
-                  <h3 className="text-xl font-bold text-[#123B92]">{t(item.titleKey)}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{t(item.descKey)}</p>
+
+                {/* Right 2-Row Bento Grid (~60% width on desktop) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+                  {secondaryApps.map((item, idx) => (
+                    <div
+                      key={item.titleKey}
+                      className={`flex flex-col rounded-3xl overflow-hidden border border-[#123B92]/15 bg-[#123B92] shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group ${spanClasses[idx]}`}
+                    >
+                      <div className="aspect-[4/3] w-full bg-slate-100 flex items-center justify-center overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          loading="lazy"
+                          className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="flex-1 p-4 sm:p-5 bg-[#123B92] flex flex-col justify-center">
+                        <h3 className="text-lg sm:text-xl font-bold tracking-tight !text-[#4ADE80]">
+                          {t(item.titleKey)}
+                        </h3>
+                        <p className="mt-1 text-xs sm:text-sm !text-white/95 leading-relaxed">
+                          {t(item.descKey)}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })()}
 
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          {/* Softly Tinted Full-Width CTA Banner */}
+          <div className="rounded-3xl border border-[#123B92]/15 bg-gradient-to-r from-[#123B92]/[0.05] via-white to-[#23AC39]/[0.08] shadow-sm p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-[#1A822B] bg-[#23AC39]/10 px-3 py-1 rounded-full">
-                {t('apps_moreBadge')}
-              </span>
               <h3 className="text-2xl sm:text-3xl font-black text-[#123B92] tracking-tight">
                 {t('apps_moreTitle')}
               </h3>
@@ -234,8 +277,8 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
             </div>
             <button
               type="button"
-              onClick={() => onOpenQuoteModal?.({ message: 'I would like to explore solar drying solutions for my product.' })}
-              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#23AC39] hover:bg-[#1A822B] text-white font-bold text-base shadow-sm hover:shadow transition-all cursor-pointer"
+              onClick={() => onOpenQuoteModal?.({ message: 'I would like to explore custom solar drying possibilities for my product.' })}
+              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#23AC39] hover:bg-[#1A822B] text-white font-bold text-base shadow-sm hover:shadow-md transition-all cursor-pointer"
             >
               {t('apps_moreCta')} <ArrowRight className="w-5 h-5" />
             </button>
