@@ -37,10 +37,43 @@ const HERO_SERVICES = [
   },
 ];
 
-const crops = [
-  { titleKey: 'cropSpices', descKey: 'homeSpicesDesc', image: '/images/gallery/photo-23.webp', alt: 'Red chillies drying on trays inside a ZeniTEK tunnel dryer' },
-  { titleKey: 'homeHerbsTitle', descKey: 'homeHerbsDesc', image: '/images/gallery/photo-35.webp', alt: 'Butterfly-pea flowers on trays of a ZeniTEK cabinet dryer' },
-  { titleKey: 'cropFish', descKey: 'homeFishDesc', image: '/images/gallery/photo-27.webp', alt: 'Dried shrimp on trays of a ZeniTEK cabinet dryer' },
+const dryingApplications = [
+  {
+    titleKey: 'apps_c1Title',
+    descKey: 'apps_c1Desc',
+    image: '/images/applications/fruits-vegetables.webp',
+    alt: 'Red chillies and vegetables drying on trays inside a ZeniTEK solar dryer',
+  },
+  {
+    titleKey: 'apps_c2Title',
+    descKey: 'apps_c2Desc',
+    image: '/images/applications/herbs-flowers.webp',
+    alt: 'Medicinal herbs, flowers and leaves drying on trays in a solar dryer',
+  },
+  {
+    titleKey: 'apps_c3Title',
+    descKey: 'apps_c3Desc',
+    image: '/images/applications/spices-roots.webp',
+    alt: 'Turmeric, ginger and root spices drying inside a solar tunnel dryer',
+  },
+  {
+    titleKey: 'apps_c4Title',
+    descKey: 'apps_c4Desc',
+    image: '/images/applications/fruits.webp',
+    alt: 'Sliced mango and tropical fruits drying on stainless trays in a solar dryer',
+  },
+  {
+    titleKey: 'apps_c5Title',
+    descKey: 'apps_c5Desc',
+    image: '/images/applications/fish-seafood.webp',
+    alt: 'Hygienic solar drying of fish and seafood on elevated mesh racks',
+  },
+  {
+    titleKey: 'apps_c6Title',
+    descKey: 'apps_c6Desc',
+    image: '/images/applications/grains-seeds.webp',
+    alt: 'Selected grains, seeds and agricultural products drying inside a solar dryer',
+  },
 ];
 
 const pillars = [
@@ -153,33 +186,59 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
       </section>
 
 
-      {/* SECTION 6: WHAT CAN YOU DRY */}
-      <section className="w-full section-even py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-            <h2 className="text-3xl sm:text-4xl font-black text-[#123B92] tracking-tight">{t('whatCanYouDry')}</h2>
-            <Link to="/applications" className="text-sm font-bold text-[#002DC2] hover:underline inline-flex items-center justify-center">
-              {t('viewAllCrops')} <ArrowRight className="w-5 h-5 ml-1" />
-            </Link>
+      {/* SECTION 6: SOLAR DRYING APPLICATIONS SHOWCASE */}
+      <section className="w-full section-even py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#123B92] tracking-tight">
+              {t('apps_heading')}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              {t('apps_sub')}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {crops.map((crop) => (
-              <div key={crop.titleKey} className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+            {dryingApplications.map((item) => (
+              <div
+                key={item.titleKey}
+                className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col"
+              >
                 <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                   <img
-                    src={crop.image}
-                    alt={crop.alt}
+                    src={item.image}
+                    alt={item.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="p-5 space-y-1.5">
-                  <h3 className="text-xl font-bold text-[#123B92]">{t(crop.titleKey)}</h3>
-                  <p className="text-sm text-slate-600">{t(crop.descKey)}</p>
+                <div className="p-5 sm:p-6 space-y-2 flex-1">
+                  <h3 className="text-xl font-bold text-[#123B92]">{t(item.titleKey)}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{t(item.descKey)}</p>
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-[#1A822B] bg-[#23AC39]/10 px-3 py-1 rounded-full">
+                {t('apps_moreBadge')}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black text-[#123B92] tracking-tight">
+                {t('apps_moreTitle')}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {t('apps_moreDesc')}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenQuoteModal?.({ message: 'I would like to explore solar drying solutions for my product.' })}
+              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#23AC39] hover:bg-[#1A822B] text-white font-bold text-base shadow-sm hover:shadow transition-all cursor-pointer"
+            >
+              {t('apps_moreCta')} <ArrowRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </section>

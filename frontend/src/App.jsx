@@ -15,7 +15,6 @@ import HomePage from './pages/HomePage';
 const AboutUsPage = React.lazy(() => import('./pages/AboutUsPage'));
 const SolarDryersPage = React.lazy(() => import('./pages/SolarDryersPage'));
 const ProjectDetailPage = React.lazy(() => import('./pages/ProjectDetailPage'));
-const ApplicationsPage = React.lazy(() => import('./pages/ApplicationsPage'));
 const GalleryPage = React.lazy(() => import('./pages/GalleryPage'));
 const GalleryDetailPage = React.lazy(() => import('./pages/GalleryDetailPage'));
 const ContactUsPage = React.lazy(() => import('./pages/ContactUsPage'));
@@ -148,7 +147,7 @@ function PublicSite() {
               <Route path="/agri-solar-innovation" element={<Navigate to="/solar-dryer-models" replace />} />
               <Route path="/photovoltaic-solutions" element={<Navigate to="/research-and-development" replace />} />
               <Route path="/government-subsidies" element={<Navigate to="/subsidies" replace />} />
-              <Route path="/crop-preservation-guide" element={<Navigate to="/applications" replace />} />
+              <Route path="/crop-preservation-guide" element={<Navigate to="/solar-dryer-models" replace />} />
               <Route path="/technical-spec-sheets" element={<Navigate to="/solar-dryer-models" replace />} />
               <Route path="/dryers" element={<Navigate to="/solar-dryer-models" replace />} />
               {/* the tunnel dryer models are listed on the Solar Dryer Models page itself */}
@@ -159,8 +158,7 @@ function PublicSite() {
               <Route path="/installations" element={<MapPage onOpenQuoteModal={handleOpenQuoteModal} />} />
               <Route path="/projects/:id" element={<ProjectDetailPage onOpenQuoteModal={handleOpenQuoteModal} />} />
               <Route path="/stories" element={<FarmerStoriesPage onOpenQuoteModal={handleOpenQuoteModal} />} />
-              <Route path="/applications" element={<ApplicationsPage onOpenQuoteModal={handleOpenQuoteModal} />} />
-              <Route path="/gallery" element={<GalleryPage onOpenQuoteModal={handleOpenQuoteModal} />} />
+                    <Route path="/gallery" element={<GalleryPage onOpenQuoteModal={handleOpenQuoteModal} />} />
               <Route path="/gallery/:id" element={<GalleryDetailPage onOpenQuoteModal={handleOpenQuoteModal} />} />
               <Route path="/subsidies" element={<SubsidiesPage onOpenQuoteModal={handleOpenQuoteModal} />} />
               <Route path="/contact" element={<ContactUsPage onOpenQuoteModal={handleOpenQuoteModal} />} />

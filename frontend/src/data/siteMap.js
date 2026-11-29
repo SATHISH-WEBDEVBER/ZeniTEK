@@ -3,7 +3,7 @@
 // the page header breadcrumb, the browser tab title and the Site Map page.
 import {
   Home, Info, Phone, Landmark,
-  LayoutGrid, Wheat, Images, MapPin, MessageSquareQuote, FileText, Lock, ScrollText, Map as MapIcon, Package
+  LayoutGrid, Images, MapPin, MessageSquareQuote, FileText, Lock, ScrollText, Map as MapIcon, Package
 } from 'lucide-react';
 import { CATALOG, CATALOG_ENTRIES, productImage } from './productCatalog';
 
@@ -20,7 +20,6 @@ export const PAGES = {
     node.path, { key: node.titleKey, code: node.code, parent: parent ? parent.path : '/products', icon: node.icon }
   ])),
   '/solar-dryer-models/:modelId': { key: 'site_productsDryerModels', parent: '/solar-dryer-models', icon: Package },
-  '/applications': { key: 'navApplications', parent: '/', icon: Wheat },
   '/subsidies': { key: 'navbar_subsidies', parent: '/', icon: Landmark },
   '/about': { key: 'navAbout', parent: '/', icon: Info },
   '/contact': { key: 'navContact', parent: '/', icon: Phone },
@@ -39,7 +38,7 @@ export const PAGES = {
 
 // Groups shown on the Site Map page (static pages only; detail pages are reached from their lists)
 export const SITEMAP_GROUPS = [
-  { key: 'site_groupMain', paths: ['/', '/about', '/subsidies', '/applications', '/contact', '/quote'] },
+  { key: 'site_groupMain', paths: ['/', '/about', '/subsidies', '/contact', '/quote'] },
   { key: 'site_groupProducts', paths: ['/products', ...CATALOG_ENTRIES.map(e => e.node.path)] },
   { key: 'site_groupMedia', paths: ['/gallery', '/installations', '/stories'] },
   { key: 'site_groupSupport', paths: ['/sitemap', '/privacy', '/terms'] }

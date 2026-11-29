@@ -15,7 +15,6 @@ const DESCRIPTIONS = {
   '/research-and-development': 'ZeniTEK research and development: PV laboratory test setups, a wood log splitter for Sikkim tribal communities and custom equipment built with universities.',
   '/installations': 'Map of ZeniTEK solar dryer and solar thermal installations, with photos and details of each site.',
   '/stories': 'What farmers and food businesses say about drying with ZeniTEK solar dryers.',
-  '/applications': 'What you can dry in a ZeniTEK solar dryer: spices, fruits, vegetables, herbs, flowers, fish, copra and more.',
   '/gallery': 'Photos and videos of ZeniTEK solar dryers, solar thermal systems and installations.',
   '/subsidies': 'Government subsidy for ZeniTEK solar tunnel dryers at A.E.D. rates: 50% for SC/ST, small, marginal and women farmers (up to ₹4,40,000), 40% for other farmers (up to ₹3,52,000).',
   '/contact': 'Contact ZeniTEK in Erode and Komarapalayam, Tamil Nadu. Phone +91 89038 52623, WhatsApp +91 80986 13422, email zenitek2k@gmail.com.',
