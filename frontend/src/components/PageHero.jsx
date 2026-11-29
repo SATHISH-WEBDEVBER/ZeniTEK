@@ -41,7 +41,7 @@ export default function PageHero({
   const texts = slides || [{ title, subtitle, actions, stats }];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const interval = propInterval || (slides ? 3000 : 5000);
+  const interval = propInterval || (slides ? 7500 : 5000);
   // Slide photos: only the first loads with the page; each next one is added a few seconds before it
   // is shown (and kept), so the first photo is not competing with the others for bandwidth.
   const [shown, setShown] = useState(() => new Set([0]));

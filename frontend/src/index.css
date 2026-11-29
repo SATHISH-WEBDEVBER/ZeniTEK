@@ -759,7 +759,7 @@ main section.divider-full:not(section section):not([class*="rounded"]):not(.no-d
 
 .hero-progress {
   transform-origin: 0 50%;
-  animation: heroProgress var(--hero-interval, 3s) linear both;
+  animation: heroProgress var(--hero-interval, 7.5s) linear both;
 }
 
 .hero-title span:not(.hero-word) {

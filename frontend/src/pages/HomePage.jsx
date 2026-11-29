@@ -87,7 +87,7 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
       <PageHero
         breadcrumb={false}
         focus={1}
-        interval={3000}
+        interval={7500}
         slidesLabel={t('hero_servicesLabel')}
         slides={HERO_SERVICES.map((svc) => {
           const node = CATALOG.find(n => n.id === svc.id);
