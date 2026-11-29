@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, Tooltip, AttributionControl, useMap, useMapEvents } from 'react-leaflet';
+import React, { useEffect, useLayoutEffect, useState, useRef, useMemo, useCallback } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, AttributionControl, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { prefersReducedMotion } from '../motion/core';
 
@@ -187,6 +187,117 @@ function SiteDetails({ p, t, compact = false, closeGap = false }) {
   );
 }
 
+const clamp = (val, min, max) => (max <= min ? min : Math.min(Math.max(val, min), max));
+
+// Adaptive desktop hover card: chooses top / bottom / right / left based on available viewport
+// space around the marker and clamps strictly inside the map container boundaries.
+function HoverSiteCard({ project, mapInstanceRef, tick, t, onMouseEnter, onMouseLeave }) {
+  const cardRef = useRef(null);
+  const [layout, setLayout] = useState(null);
+
+  useLayoutEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!project || !map) {
+      setLayout(null);
+      return;
+    }
+
+    const pt = map.latLngToContainerPoint([project.latitude, project.longitude]);
+    const size = map.getSize();
+    const mapW = size.x;
+    const mapH = size.y;
+    const cardW = cardRef.current?.offsetWidth || 256;
+    const cardH = cardRef.current?.offsetHeight || 190;
+
+    const EDGE_PAD = 12;
+    const PIN_TOP = 54;
+    const PIN_HALF_W = 20;
+    const GAP = 10;
+
+    const spaceTop = pt.y - PIN_TOP - EDGE_PAD;
+    const spaceBottom = mapH - pt.y - EDGE_PAD;
+    const spaceRight = mapW - (pt.x + PIN_HALF_W) - EDGE_PAD;
+    const spaceLeft = pt.x - PIN_HALF_W - EDGE_PAD;
+
+    let placement = 'top';
+    let left = 0;
+    let top = 0;
+
+    if (spaceTop >= cardH + GAP) {
+      placement = 'top';
+      top = pt.y - PIN_TOP - GAP - cardH;
+      left = clamp(pt.x - cardW / 2, EDGE_PAD, mapW - cardW - EDGE_PAD);
+    } else if (spaceBottom >= cardH + GAP) {
+      placement = 'bottom';
+      top = pt.y + GAP;
+      left = clamp(pt.x - cardW / 2, EDGE_PAD, mapW - cardW - EDGE_PAD);
+    } else if (spaceRight >= cardW + GAP) {
+      placement = 'right';
+      left = pt.x + PIN_HALF_W + GAP;
+      top = clamp(pt.y - PIN_TOP / 2 - cardH / 2, EDGE_PAD, mapH - cardH - EDGE_PAD);
+    } else if (spaceLeft >= cardW + GAP) {
+      placement = 'left';
+      left = pt.x - PIN_HALF_W - GAP - cardW;
+      top = clamp(pt.y - PIN_TOP / 2 - cardH / 2, EDGE_PAD, mapH - cardH - EDGE_PAD);
+    } else {
+      placement = spaceBottom >= spaceTop ? 'bottom' : 'top';
+      const rawTop = placement === 'bottom' ? pt.y + GAP : pt.y - PIN_TOP - GAP - cardH;
+      top = clamp(rawTop, EDGE_PAD, mapH - cardH - EDGE_PAD);
+      left = clamp(pt.x - cardW / 2, EDGE_PAD, mapW - cardW - EDGE_PAD);
+    }
+
+    const arrowX = clamp(pt.x - left, 18, cardW - 18);
+    const arrowY = clamp((pt.y - PIN_TOP / 2) - top, 18, cardH - 18);
+
+    setLayout({ left, top, placement, arrowX, arrowY });
+  }, [project, mapInstanceRef, tick]);
+
+  if (!project) return null;
+
+  const arrowStyle = layout
+    ? layout.placement === 'top'
+      ? { left: layout.arrowX, bottom: -6, transform: 'translateX(-50%) rotate(45deg)' }
+      : layout.placement === 'bottom'
+        ? { left: layout.arrowX, top: -6, transform: 'translateX(-50%) rotate(45deg)' }
+        : layout.placement === 'right'
+          ? { top: layout.arrowY, left: -6, transform: 'translateY(-50%) rotate(45deg)' }
+          : { top: layout.arrowY, right: -6, transform: 'translateY(-50%) rotate(45deg)' }
+    : null;
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      style={
+        layout
+          ? { left: layout.left, top: layout.top, opacity: 1 }
+          : { left: 0, top: 0, opacity: 0, pointerEvents: 'none' }
+      }
+      className="absolute z-[800] w-64 bg-white text-slate-900 border border-slate-200 rounded-2xl shadow-[0_20px_25px_-5px_rgba(15,23,42,0.18),0_8px_10px_-6px_rgba(15,23,42,0.1)] transition-opacity duration-150"
+      role="tooltip"
+    >
+      {arrowStyle && (
+        <span
+          aria-hidden="true"
+          style={arrowStyle}
+          className={`absolute w-3 h-3 bg-white border-slate-200 ${layout.placement === 'top'
+              ? 'border-r border-b'
+              : layout.placement === 'bottom'
+                ? 'border-l border-t'
+                : layout.placement === 'right'
+                  ? 'border-l border-b'
+                  : 'border-r border-t'
+            }`}
+        />
+      )}
+      <div className="relative z-10 p-3 w-64">
+        <SiteDetails p={project} t={t} compact />
+      </div>
+    </div>
+  );
+}
+
 // Map Subcontroller: Handles bounds, manual fit, and smooth flyTo on sidebar click
 function MapController({
   filteredProjects,
@@ -194,9 +305,34 @@ function MapController({
   mobileTab,
   triggerFitAll,
   onResetFitTrigger,
-  markerRefs
+  markerRefs,
+  mapInstanceRef,
+  onMapViewportChange,
+  onMapDragStart
 }) {
   const map = useMap();
+  useEffect(() => {
+    if (mapInstanceRef) mapInstanceRef.current = map;
+    return () => {
+      if (mapInstanceRef && mapInstanceRef.current === map) mapInstanceRef.current = null;
+    };
+  }, [map, mapInstanceRef]);
+
+  useEffect(() => {
+    if (!onMapViewportChange && !onMapDragStart) return undefined;
+    const handleMove = () => onMapViewportChange?.();
+    const handleDrag = () => onMapDragStart?.();
+    map.on('move', handleMove);
+    map.on('zoom', handleMove);
+    map.on('resize', handleMove);
+    map.on('dragstart', handleDrag);
+    return () => {
+      map.off('move', handleMove);
+      map.off('zoom', handleMove);
+      map.off('resize', handleMove);
+      map.off('dragstart', handleDrag);
+    };
+  }, [map, onMapViewportChange, onMapDragStart]);
   const prevFilterKeyRef = useRef('');
   const latestProjectsRef = useRef(filteredProjects);
   latestProjectsRef.current = filteredProjects;
@@ -316,11 +452,10 @@ function LayerSwitcher({ mapMode, setMapMode }) {
               aria-label={t(labelKey)}
               title={t(labelKey)}
               onClick={() => setMapMode(key)}
-              className={`h-10 min-w-[40px] px-2.5 rounded-lg text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#23AC39] ${
-                active
+              className={`h-10 min-w-[40px] px-2.5 rounded-lg text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#23AC39] ${active
                   ? 'bg-[#002DC2] text-white shadow-sm'
                   : 'text-[#123B92] hover:bg-[#F0F4FD] hover:text-[#002DC2]'
-              }`}
+                }`}
             >
               <Icon className="w-5 h-5 shrink-0" />
               <span className={active ? 'inline whitespace-nowrap' : 'hidden sm:inline whitespace-nowrap'}>{t(labelKey)}</span>
@@ -391,8 +526,46 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
   const [triggerFitAll, setTriggerFitAll] = useState(false);
   const [mapMode, setMapMode] = useState('satellite'); // 'satellite' | 'terrain' | 'standard'
   const [showScrollHint, setShowScrollHint] = useState(false);
+  const [hoveredProject, setHoveredProject] = useState(null);
+  const [hoverTick, setHoverTick] = useState(0);
   const scrollHintTimer = useRef(null);
+  const hoverCloseTimer = useRef(null);
   const markerRefs = useRef({});
+  const mapInstanceRef = useRef(null);
+
+  const cancelHoverClose = useCallback(() => {
+    if (hoverCloseTimer.current) {
+      clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = null;
+    }
+  }, []);
+
+  const scheduleHoverClose = useCallback(() => {
+    cancelHoverClose();
+    hoverCloseTimer.current = setTimeout(() => {
+      setHoveredProject(null);
+    }, 150);
+  }, [cancelHoverClose]);
+
+  const openHoverForProject = useCallback((project) => {
+    cancelHoverClose();
+    setHoveredProject(project);
+    setHoverTick((v) => v + 1);
+  }, [cancelHoverClose]);
+
+  const clearHoverImmediately = useCallback(() => {
+    cancelHoverClose();
+    setHoveredProject(null);
+  }, [cancelHoverClose]);
+
+  const bumpHoverLayout = useCallback(() => {
+    setHoverTick((v) => v + 1);
+  }, []);
+
+  useEffect(() => () => {
+    clearTimeout(scrollHintTimer.current);
+    clearTimeout(hoverCloseTimer.current);
+  }, []);
 
   const handleBlockedWheel = useCallback(() => {
     setShowScrollHint(true);
@@ -490,10 +663,10 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
 
   return (
     <div className="bg-white rounded-3xl border-2 border-[#123B92]/30 shadow-xl p-3 sm:p-5 space-y-4 w-full max-w-full overflow-hidden">
-      
+
       {/* Top Filter & Control Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-[#F0F4FD] p-3.5 rounded-2xl border border-[#123B92]/20">
-        
+
         {/* State Filter Chips */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1 md:pb-0">
           <span className="text-sm sm:text-base font-black text-[#123B92] mr-1 flex items-center shrink-0">
@@ -507,16 +680,14 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
                 setSelectedState(st.name);
                 setSelectedProject(null);
               }}
-              className={`text-sm sm:text-base px-4 py-2 rounded-xl font-bold transition-all shrink-0 flex items-center space-x-2 cursor-pointer ${
-                selectedState === st.name 
-                  ? 'bg-[#002DC2] text-white shadow-sm ring-2 ring-[#23AC39]' 
+              className={`text-sm sm:text-base px-4 py-2 rounded-xl font-bold transition-all shrink-0 flex items-center space-x-2 cursor-pointer ${selectedState === st.name
+                  ? 'bg-[#002DC2] text-white shadow-sm ring-2 ring-[#23AC39]'
                   : 'bg-white text-[#123B92] hover:text-[#002DC2] hover:bg-[#F0F4FD] border border-[#123B92]/20'
-              }`}
+                }`}
             >
               <span>{st.name === 'All' ? t('common_map_all') : st.name}</span>
-              <span className={`text-xs sm:text-sm px-2.5 py-0.5 rounded-full font-black ${
-                selectedState === st.name ? 'bg-[#123B92] text-white' : 'bg-[#F0F4FD] text-[#123B92]'
-              }`}>
+              <span className={`text-xs sm:text-sm px-2.5 py-0.5 rounded-full font-black ${selectedState === st.name ? 'bg-[#123B92] text-white' : 'bg-[#F0F4FD] text-[#123B92]'
+                }`}>
                 {st.count}
               </span>
             </button>
@@ -528,9 +699,8 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
           <button
             type="button"
             onClick={() => setMobileTab('map')}
-            className={`flex-1 sm:flex-initial py-2.5 px-2 sm:px-4 text-sm sm:text-base font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${
-              mobileTab === 'map' ? 'bg-[#002DC2] text-white shadow' : 'text-slate-800'
-            }`}
+            className={`flex-1 sm:flex-initial py-2.5 px-2 sm:px-4 text-sm sm:text-base font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${mobileTab === 'map' ? 'bg-[#002DC2] text-white shadow' : 'text-slate-800'
+              }`}
           >
             <MapPin className="w-5 h-5 hidden min-[400px]:block shrink-0" />
             <span>{t('interactiveMapTab')}</span>
@@ -538,9 +708,8 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
           <button
             type="button"
             onClick={() => setMobileTab('list')}
-            className={`flex-1 sm:flex-initial py-2.5 px-2 sm:px-4 text-sm sm:text-base font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${
-              mobileTab === 'list' ? 'bg-[#002DC2] text-white shadow' : 'text-slate-800'
-            }`}
+            className={`flex-1 sm:flex-initial py-2.5 px-2 sm:px-4 text-sm sm:text-base font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${mobileTab === 'list' ? 'bg-[#002DC2] text-white shadow' : 'text-slate-800'
+              }`}
           >
             <List className="w-5 h-5 hidden min-[400px]:block shrink-0" />
             <span>{t('projectListTab')} ({filteredProjects.length})</span>
@@ -551,10 +720,10 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
 
       {/* Main Workspace Layout - Full Width on Laptop, Mobile Switchable */}
       <div className="w-full h-[460px] sm:h-[500px] lg:h-[540px] relative">
-        
+
         {/* Mobile-Only Sites Directory (Shows only when mobileTab is 'list' on mobile screens) */}
         <div className={`w-full flex-col h-full bg-[#F0F4FD] rounded-2xl p-3.5 sm:p-[18px] border border-[#123B92]/20 overflow-hidden lg:hidden ${mobileTab === 'list' ? 'flex' : 'hidden'}`}>
-          
+
           {/* Sidebar Header & Search */}
           <div className="mb-3.5 space-y-3 pb-3 border-b border-[#123B92]/20 shrink-0">
             <div className="flex items-center justify-between">
@@ -601,14 +770,13 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
                   <div
                     key={proj._id || proj.title}
                     onClick={() => handleSelectProjectFromList(proj)}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all group shadow-sm ${
-                      isSelected
+                    className={`p-4 rounded-xl border cursor-pointer transition-all group shadow-sm ${isSelected
                         ? 'bg-white border-[#002DC2] ring-2 ring-[#23AC39]'
                         : 'bg-white hover:bg-white border-[#123B92]/20 hover:border-[#002DC2]'
-                    }`}
+                      }`}
                   >
                     <div className="flex justify-between items-start gap-2">
-                      <h4 className={`text-lg font-black transition-colors line-clamp-1 leading-snug ${ isSelected ? 'text-[#002DC2]' : 'text-[#123B92] group-hover:text-[#002DC2]' }`}>
+                      <h4 className={`text-lg font-black transition-colors line-clamp-1 leading-snug ${isSelected ? 'text-[#002DC2]' : 'text-[#123B92] group-hover:text-[#002DC2]'}`}>
                         {proj.title}
                       </h4>
                       <span className="text-xs sm:text-sm font-black text-white bg-[#1A822B] px-2.5 py-1 rounded-md border border-[#23AC39] shrink-0">
@@ -624,10 +792,9 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
                       <span className="text-[#002DC2] font-bold flex items-center line-clamp-1">
                         <Wheat className="w-5 h-5 mr-1.5 shrink-0" /> {proj.cropDrying}
                       </span>
-                      
-                      <span className={`font-black flex items-center text-xs sm:text-sm shrink-0 ml-2 ${
-                        isSelected ? 'text-[#002DC2]' : 'text-slate-600 group-hover:text-[#002DC2]'
-                      }`}>
+
+                      <span className={`font-black flex items-center text-xs sm:text-sm shrink-0 ml-2 ${isSelected ? 'text-[#002DC2]' : 'text-slate-600 group-hover:text-[#002DC2]'
+                        }`}>
                         {t('common_map_focus')} <ArrowRight className="w-4 h-4 ml-1" />
                       </span>
                     </div>
@@ -640,9 +807,8 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
 
         {/* Map Viewport - Full Width on Laptop, Toggleable on Mobile */}
         <div
-          className={`w-full h-full rounded-2xl overflow-hidden relative border-2 border-[#123B92]/30 ${
-            mobileTab === 'map' ? 'block' : 'hidden lg:block'
-          }`}
+          className={`w-full h-full rounded-2xl overflow-hidden relative border-2 border-[#123B92]/30 ${mobileTab === 'map' ? 'block' : 'hidden lg:block'
+            }`}
         >
           <MapContainer
             center={[22.5, 80.0]}
@@ -682,6 +848,9 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
               triggerFitAll={triggerFitAll}
               onResetFitTrigger={handleResetFitTrigger}
               markerRefs={markerRefs}
+              mapInstanceRef={mapInstanceRef}
+              onMapViewportChange={hoveredProject ? bumpHoverLayout : undefined}
+              onMapDragStart={clearHoverImmediately}
             />
 
             {/* Wheel zoom activates after clicking into the map (keeps page scrolling smooth) */}
@@ -730,8 +899,16 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
                     else delete markerRefs.current[key];
                   }}
                   eventHandlers={{
+                    mouseover: () => {
+                      if (!canHover) return;
+                      openHoverForProject(p);
+                    },
+                    mouseout: () => {
+                      if (!canHover) return;
+                      scheduleHoverClose();
+                    },
                     popupopen: (e) => {
-                      e.target.closeTooltip();
+                      clearHoverImmediately();
                       const el = e.target.getElement();
                       if (el) el.classList.add('is-open');
                     },
@@ -741,19 +918,6 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
                     }
                   }}
                 >
-                  {canHover && (
-                    <Tooltip
-                      direction="top"
-                      offset={[0, -4]}
-                      opacity={1}
-                      className="custom-leaflet-tooltip"
-                    >
-                      <div className="p-3 w-64">
-                        <SiteDetails p={p} t={t} compact />
-                      </div>
-                    </Tooltip>
-                  )}
-
                   <Popup
                     autoPan
                     autoPanPaddingTopLeft={[12, 68]}
@@ -797,6 +961,17 @@ export default function MapComponent({ onSelectProjectQuote }) { // eslint-disab
               );
             })}
           </MapContainer>
+
+          {canHover && (
+            <HoverSiteCard
+              project={hoveredProject}
+              mapInstanceRef={mapInstanceRef}
+              tick={hoverTick}
+              t={t}
+              onMouseEnter={cancelHoverClose}
+              onMouseLeave={scheduleHoverClose}
+            />
+          )}
 
           {/* Hint shown when the wheel is used before clicking into the map */}
           <div
