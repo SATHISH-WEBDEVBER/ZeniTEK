@@ -32,7 +32,7 @@ const HERO_SERVICES = [
     titleKeys: ['hero_svcRndTitle1', 'hero_svcRndTitle2'], subtitleKey: 'hero_svcRndSub', ctaKey: 'hero_svcRndCta',
   },
   {
-    id: 'solar-water-heater', image: '/images/home-hero/service-water-heater.webp', position: '82% 50%',
+    id: 'solar-water-heater', image: '/images/home-hero/service-water-heater.webp', position: '78% 50%',
     titleKeys: ['hero_svcSwhTitle1', 'hero_svcSwhTitle2'], subtitleKey: 'hero_svcSwhSub', ctaKey: 'hero_svcSwhCta',
   },
 ];
