@@ -70,8 +70,8 @@ export default function PageHero({
 
   return (
     <section data-hero {...pauseProps} className={`no-divider relative w-full overflow-hidden bg-neutral-900 ${slides ? 'lg:aspect-[250/103] lg:min-h-[495px]' : 'lg:h-[680px]'}`}>
-      {/* Media: a clear banner on phones/tablets, the whole hero from lg up */}
-      <div data-hero-media className={`relative ${slides ? 'aspect-[250/103] w-full' : 'h-64 sm:h-80'} lg:absolute lg:inset-0 lg:h-auto lg:aspect-auto overflow-hidden ${media.length > 0 ? 'bg-neutral-900' : 'bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-700'}`} aria-hidden="true">
+      {/* Media: dedicated 210px banner on phones/tablets, full hero background from lg up */}
+      <div data-hero-media className={`relative ${slides ? 'h-[210px] sm:h-[250px] md:h-[280px] w-full' : 'h-64 sm:h-80'} lg:absolute lg:inset-0 lg:h-auto lg:aspect-auto overflow-hidden ${media.length > 0 ? 'bg-neutral-900' : 'bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-700'}`} aria-hidden="true">
         {media.map((m, idx) => (shown.has(idx) || idx === active) && (
           <img
             key={m.src}
@@ -79,7 +79,7 @@ export default function PageHero({
             alt=""
             decoding="async"
             fetchpriority={idx === 0 ? 'high' : 'low'}
-            className={`hero-slide absolute inset-0 w-full h-full object-cover ${slides ? 'object-center' : '[object-position:var(--pos,center)]'} ${idx === active ? 'is-active opacity-100' : 'opacity-0'}`}
+            className={`hero-slide absolute inset-0 w-full h-full object-cover ${slides ? '[object-position:76%_50%] lg:object-center' : '[object-position:var(--pos,center)]'} ${idx === active ? 'is-active opacity-100' : 'opacity-0'}`}
             style={{ '--pos': m.position }}
           />
         ))}
@@ -88,8 +88,8 @@ export default function PageHero({
             <div className="w-full h-full max-w-2xl flex items-center">{art}</div>
           </div>
         )}
-        {/* Phones/tablets: subtle gradient at bottom of banner */}
-        <div className="lg:hidden absolute inset-x-0 bottom-0 h-6 sm:h-8 bg-gradient-to-b from-transparent to-neutral-900/40 pointer-events-none" />
+        {/* Phones/tablets: smooth blend into the dark content section below */}
+        <div className="lg:hidden absolute inset-x-0 bottom-0 h-8 bg-gradient-to-b from-transparent to-neutral-900 pointer-events-none" />
         {/* Desktop: neutral shade behind the text column only - the right side stays untouched */}
         <div className="hidden lg:block absolute inset-0" style={{ backgroundImage: DESKTOP_SHADE }} />
       </div>
@@ -126,8 +126,8 @@ export default function PageHero({
         </div>
       )}
 
-      {/* Text: white, straight on the photo (desktop) or on a dark panel under the banner (phones/tablets) */}
-      <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 ${breadcrumb ? 'pb-24' : 'pb-10'} ${slides ? 'lg:py-10' : 'lg:pt-0 lg:pb-16'} lg:h-full lg:flex lg:items-center pointer-events-none`}>
+      {/* Text: white, straight on the photo (desktop) or on a clean dark panel under the banner (phones/tablets) */}
+      <div className={`relative z-10 max-w-7xl mx-auto px-5 pt-4 ${breadcrumb ? 'pb-24' : 'pb-7'} sm:px-6 lg:px-8 ${slides ? 'lg:py-10' : 'lg:pt-0 lg:pb-16'} lg:h-full lg:flex lg:items-center pointer-events-none`}>
         {/* every slide's text sits in the same grid cell, so the hero keeps the height of the longest
             one (nothing below moves when the slide changes); only the current one is visible */}
         <div
@@ -145,7 +145,7 @@ export default function PageHero({
               <div
                 key={`${on ? 'on' : 'off'}-${i}`}
                 aria-hidden={on ? undefined : true}
-                className={`[grid-area:1/1] self-start lg:self-center flex flex-col gap-5 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.35)] ${on ? '' : 'invisible'}`}
+                className={`[grid-area:1/1] self-start lg:self-center flex flex-col gap-4 lg:gap-5 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.35)] ${on ? '' : 'invisible'}`}
               >
                 {item.eyebrow && (
                   <p className="hero-eyebrow self-start inline-flex items-center gap-2 rounded-full bg-white/15 ring-1 ring-white/30 px-3 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider text-white [text-shadow:none]">
@@ -153,35 +153,42 @@ export default function PageHero({
                     {item.eyebrow}
                   </p>
                 )}
-                <Heading className="hero-title text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight !text-white leading-[1.12] [&_span:not(.hero-word)]:!text-[#5ED16F]">
+                <Heading className="hero-title text-[30px] sm:text-4xl lg:text-[2.6rem] font-black tracking-tight !text-white leading-[1.14] lg:leading-[1.12] [&_span:not(.hero-word)]:!text-[#5ED16F]">
                   <SplitWords>{item.title}</SplitWords>
                 </Heading>
                 {item.subtitle && (
-                  <p data-hero-fade style={{ '--d': 0 }} className="hero-sub text-base sm:text-lg text-white/90 font-medium leading-relaxed [&_strong]:text-white">{item.subtitle}</p>
+                  <p data-hero-fade style={{ '--d': 0 }} className="hero-sub text-[15px] sm:text-lg text-white/90 font-medium leading-relaxed [&_strong]:text-white">{item.subtitle}</p>
                 )}
                 {item.actions?.length > 0 && (
-                  <div data-hero-fade style={{ '--d': 1 }} className="flex flex-col sm:flex-row flex-wrap gap-3 [text-shadow:none]">
+                  <div data-hero-fade style={{ '--d': 1 }} className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 [text-shadow:none]">
                     {item.actions.map((a, j) => <HeroButton key={j} action={a} primary={j === 0} />)}
                   </div>
                 )}
                 {item.stats?.length > 0 && (
-                  // Phones: three rows (value left, label right); from sm up: three columns split by thin lines
-                  <dl className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 border-t border-white/25 pt-1 sm:pt-5">
+                  // Phones: clean compact grid; from sm up: three columns split by thin lines
+                  <dl className="grid grid-cols-3 gap-2 sm:gap-0 sm:divide-x divide-white/25 border-t border-white/25 pt-3.5 sm:pt-5">
                     {item.stats.map((st, j) => (
-                      <div key={j} data-hero-fade style={{ '--d': 2 + j }} className="min-w-0 flex items-center gap-3 py-2.5 sm:py-0 sm:block sm:px-5 sm:first:pl-0 sm:last:pr-0">
+                      <div key={j} data-hero-fade style={{ '--d': 2 + j }} className="min-w-0 flex flex-col sm:block bg-white/5 sm:bg-transparent rounded-xl sm:rounded-none p-2.5 sm:p-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
                         <dt className="sr-only">{st.label}</dt>
-                        <StatValue value={st.value} className="shrink-0 max-w-[55%] sm:max-w-none text-lg sm:text-2xl font-black text-white leading-tight [overflow-wrap:anywhere] tabular-nums" />
-                        <dd className="ml-auto sm:ml-0 text-right sm:text-left text-xs sm:text-sm text-white/80 font-semibold leading-snug sm:mt-1 [overflow-wrap:anywhere]">{st.label}</dd>
+                        <StatValue value={st.value} className="text-base sm:text-2xl font-black text-white leading-tight [overflow-wrap:anywhere] tabular-nums" />
+                        <dd className="text-[11px] sm:text-sm text-white/80 font-semibold leading-snug mt-0.5 sm:mt-1 [overflow-wrap:anywhere]">{st.label}</dd>
                       </div>
                     ))}
                   </dl>
                 )}
                 {item.points?.length > 0 && (
-                  // Key points of a service, in the place of the facts
-                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-5 border-t border-white/25 pt-3 sm:pt-5">
+                  // Key points: clean 2-column compact grid on mobile, 3-column on sm+
+                  <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-5 border-t border-white/25 pt-3.5 sm:pt-5">
                     {item.points.map((pt, j) => (
-                      <li key={j} data-hero-fade style={{ '--d': 2 + j }} className="flex items-start gap-2 text-sm font-bold text-white leading-snug">
-                        <CheckCircle2 className="w-5 h-5 text-[#5ED16F] shrink-0" />
+                      <li
+                        key={j}
+                        data-hero-fade
+                        style={{ '--d': 2 + j }}
+                        className={`flex items-start gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-white leading-snug bg-white/5 sm:bg-transparent rounded-xl sm:rounded-none p-2.5 sm:p-0 ${
+                          j === 2 ? 'col-span-2 sm:col-span-1' : ''
+                        }`}
+                      >
+                        <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#5ED16F] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -191,6 +198,24 @@ export default function PageHero({
             );
           })}
         </div>
+
+        {/* Mobile/Tablet compact carousel dots (desktop uses floating pill on bottom-right) */}
+        {media.length > 1 && (
+          <div className="lg:hidden pointer-events-auto flex items-center justify-center gap-2 pt-5 pr-12 sm:pr-0">
+            {media.map((m, idx) => (
+              <button
+                key={m.src}
+                type="button"
+                aria-label={m.label || `Go to slide ${idx + 1}`}
+                aria-current={idx === active ? 'true' : undefined}
+                onClick={() => setActive(idx)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === active ? 'w-7 bg-[#5ED16F]' : 'w-2 bg-white/35 hover:bg-white/60'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {breadcrumb && <Breadcrumb />}
@@ -236,7 +261,7 @@ function StatValue({ value, className }) {
 
 function HeroButton({ action, primary }) {
   const { label, to, href, onClick, icon: Icon, external, download } = action;
-  const cls = `btn-fx inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold transition-colors cursor-pointer ${
+  const cls = `btn-fx w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-xl text-sm font-extrabold transition-colors cursor-pointer ${
     primary
       ? 'bg-[#1A822B] hover:bg-[#166A26] text-white shadow-md shadow-black/20'
       : 'bg-transparent border border-white/80 hover:bg-white text-white hover:text-[#123B92]'
