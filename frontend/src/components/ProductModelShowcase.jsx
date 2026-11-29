@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -9,15 +9,16 @@ import { useLanguage } from '../context/LanguageContext';
 import useAutoplay from '../motion/useAutoplay';
 import { prefersReducedMotion } from '../motion/core';
 
-// Home: 7 product models across 4 categories, each with exactly 2 photos (14 images total).
-// Pure GPU-composited transform (x, scale, opacity) carousel so cards glide smoothly without layout jank.
+// Center-focused horizontal carousel: 7 products across 4 categories, 2 images per product (14 total).
+// Displays 3 cards simultaneously on desktop/tablet (1 active center + 2 side previews), auto-slides
+// every 4.5s with pause-on-hover and touch swipe support.
 const MODELS = [
   {
     id: 'box-solar-dryer',
     categoryKey: 'showcase_catDryers',
     nameKey: 'showcase_boxName',
     modelCode: 'SUNDRY 6 · 12 · 50',
-    shortSummary: '2.5–35 kg/batch · 6 / 12 / 50 sq.ft · SS304 Trays',
+    descKey: 'showcase_boxDesc',
     icon: Box,
     path: '/solar-dryer-models/sundry-50',
     quoteLabel: 'Box Solar Dryer (SUNDRY 6 / 12 / 50 sq.ft)',
@@ -25,13 +26,18 @@ const MODELS = [
       { src: '/images/products/solar-dryer/dryer-50/dryer-50-01.webp', position: '50% 50%' },
       { src: '/images/products/solar-dryer/dryer-6/dryer-6-01.webp', position: '50% 50%' },
     ],
+    facts: [
+      { value: '2.5–35 kg', labelKey: 'hero_perBatch' },
+      { value: '6 / 12 / 50 sq.ft', labelKey: 'hero_floorArea' },
+      { value: 'SS304 Trays', labelKey: 'showcase_lblBuild' },
+    ],
   },
   {
     id: 'tunnel-solar-dryer',
     categoryKey: 'showcase_catDryers',
     nameKey: 'showcase_tunnelName',
     modelCode: 'D1210 · H2008 · P1709',
-    shortSummary: '60–2,500+ kg/batch · 150–1,000 sq.ft · Walk-In Tunnel',
+    descKey: 'showcase_tunnelDesc',
     icon: Warehouse,
     path: '/solar-dryer-models/soldry-1210-150',
     quoteLabel: 'Tunnel Solar Dryer (150 to 1,000 sq.ft)',
@@ -39,13 +45,18 @@ const MODELS = [
       { src: '/images/products/solar-dryer/tunnel-d1210-150/tunnel-d1210-150-01.webp', position: '50% 50%' },
       { src: '/images/products/solar-dryer/tunnel-d1210-300/tunnel-d1210-300-01.webp', position: '50% 50%' },
     ],
+    facts: [
+      { value: '60–2,500+ kg', labelKey: 'hero_perBatch' },
+      { value: '150–1,000 sq.ft', labelKey: 'hero_floorArea' },
+      { value: '6–8 Months', labelKey: 'sections_payback' },
+    ],
   },
   {
     id: 'parabolic-trough',
     categoryKey: 'showcase_catThermal',
     nameKey: 'cat_ptc',
     modelCode: 'PTC Series',
-    shortSummary: '1,000 L/day Boiling Water · Up to 250°C · Single-Axis',
+    descKey: 'showcase_ptcDesc',
     icon: Sun,
     path: '/solar-thermal-system/parabolic-trough-collector',
     quoteLabel: 'Parabolic Trough Collector (Solar Thermal)',
@@ -53,13 +64,18 @@ const MODELS = [
       { src: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-12.webp', position: '50% 50%' },
       { src: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-01.webp', position: '50% 50%' },
     ],
+    facts: [
+      { value: '1,000 L/day', labelKey: 'showcase_lblOutput' },
+      { value: 'Up to 250°C', labelKey: 'showcase_lblTemp' },
+      { value: 'Single-Axis', labelKey: 'showcase_lblTracking' },
+    ],
   },
   {
     id: 'scheffler-dish',
     categoryKey: 'showcase_catThermal',
     nameKey: 'cat_scheffler',
     modelCode: '2.7 – 16 sq.m',
-    shortSummary: 'Steam & Process Heat · Up to 400°C · Dual-Axis',
+    descKey: 'showcase_schDesc',
     icon: SatelliteDish,
     path: '/solar-thermal-system/scheffler-dish',
     quoteLabel: 'Scheffler Dish (Solar Thermal)',
@@ -67,13 +83,18 @@ const MODELS = [
       { src: '/images/products/solar-thermal/scheffler-dish/scheffler-dish-01.webp', position: '50% 50%' },
       { src: '/images/products/solar-thermal/scheffler-dish/scheffler-dish-02.webp', position: '50% 50%' },
     ],
+    facts: [
+      { value: 'Steam & Heat', labelKey: 'showcase_lblOutput' },
+      { value: 'Up to 400°C', labelKey: 'showcase_lblTemp' },
+      { value: 'Dual-Axis', labelKey: 'showcase_lblTracking' },
+    ],
   },
   {
     id: 'solar-water-heater',
     categoryKey: 'showcase_catWaterHeater',
     nameKey: 'cat_swh',
     modelCode: 'ETC System',
-    shortSummary: '100–5,000+ LPD · 60°C – 80°C · Evacuated Tube',
+    descKey: 'showcase_swhDesc',
     icon: ShowerHead,
     path: '/solar-water-heater',
     quoteLabel: 'Solar Water Heater (ETC System)',
@@ -81,13 +102,18 @@ const MODELS = [
       { src: '/images/home-hero/service-water-heater.webp', position: '68% 50%' },
       { src: '/images/products/solar-water-heater/solar-water-heater/solar-water-heater-01.webp', position: '50% 35%' },
     ],
+    facts: [
+      { value: '100–5,000+ LPD', labelKey: 'showcase_lblCapacity' },
+      { value: '60°C – 80°C', labelKey: 'showcase_lblTemp' },
+      { value: 'Evacuated Tube', labelKey: 'showcase_lblCollector' },
+    ],
   },
   {
     id: 'pv-laboratory',
     categoryKey: 'showcase_catRnd',
     nameKey: 'cat_pvLab',
     modelCode: 'IEC Test Rigs',
-    shortSummary: '3 Lab Configurations · Flexible PV · 6+ Universities',
+    descKey: 'showcase_pvLabDesc',
     icon: FlaskConical,
     path: '/research-and-development/pv-laboratory',
     quoteLabel: 'PV Laboratory Test Rigs (R&D)',
@@ -95,13 +121,18 @@ const MODELS = [
       { src: '/images/products/research-and-development/pv-bending-test/pv-bending-test-01.webp', position: '50% 50%' },
       { src: '/images/products/research-and-development/pv-visual-inspection/pv-visual-inspection-01.webp', position: '50% 50%' },
     ],
+    facts: [
+      { value: '3 Setups', labelKey: 'showcase_lblSetups' },
+      { value: 'Flexible PV', labelKey: 'showcase_lblFocus' },
+      { value: '6+ Universities', labelKey: 'showcase_lblDeployed' },
+    ],
   },
   {
     id: 'log-splitter',
     categoryKey: 'showcase_catRnd',
     nameKey: 'showcase_logSplitterName',
     modelCode: 'Hydraulic Splitter',
-    shortSummary: 'Heavy-Duty Hydraulic · High-Torque · Mobile Frame',
+    descKey: 'showcase_logSplitterDesc',
     icon: Axe,
     path: '/research-and-development/wood-log-splitter',
     quoteLabel: 'Wood Log Splitter (R&D)',
@@ -109,11 +140,16 @@ const MODELS = [
       { src: '/images/products/research-and-development/log-splitter/log-splitter-01.webp', position: '50% 50%' },
       { src: '/images/products/research-and-development/log-splitter/log-splitter-02.webp', position: '50% 50%' },
     ],
+    facts: [
+      { value: 'Heavy-Duty', labelKey: 'showcase_lblGrade' },
+      { value: 'High-Torque', labelKey: 'showcase_lblPower' },
+      { value: 'Mobile Frame', labelKey: 'showcase_lblMobility' },
+    ],
   },
 ];
 
-const INTERVAL = 6000;
-const SLIDE_DURATION = 0.85;
+const INTERVAL = 4500;
+const SLIDE_DURATION = 0.65;
 const REDUCED_MOTION = prefersReducedMotion();
 
 function useIsMobile() {
@@ -135,6 +171,7 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
   const total = MODELS.length;
   const [active, setActive] = useState(0);
   const [photoIdx, setPhotoIdx] = useState(0);
+  const touchStartRef = useRef(null);
 
   const go = (targetIndex) => {
     const next = (targetIndex + total) % total;
@@ -152,17 +189,35 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
     { interval: INTERVAL }
   );
 
-  // Switch between the active card's 2 photos halfway through its display window
+  // Switch cleanly between the active card's 2 photos halfway through its display window
   useEffect(() => {
     setPhotoIdx(0);
     if (!running) return undefined;
-    const timer = setTimeout(() => setPhotoIdx(1), INTERVAL / 2);
+    const timer = setTimeout(() => setPhotoIdx(1), Math.floor(INTERVAL / 2));
     return () => clearTimeout(timer);
   }, [active, running]);
 
+  const handleTouchStart = (e) => {
+    const touch = e.touches?.[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchStartRef.current) return;
+    const touch = e.changedTouches?.[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      go(dx < 0 ? active + 1 : active - 1);
+    }
+  };
+
   const current = MODELS[active];
 
-  // GPU-only transform positions (fixed card width/height, zero layout reflows)
+  // Pure horizontal GPU transform slots (no card flipping, no 3D rotation, zero layout reflow)
   const getSlotTransform = (offset) => {
     if (isMobile) {
       if (offset === 0) return { x: '-50%', scale: 1, opacity: 1, zIndex: 20 };
@@ -172,11 +227,11 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
     }
 
     if (offset === 0) return { x: '-50%', scale: 1, opacity: 1, zIndex: 20 };
-    if (offset === -1) return { x: '-134%', scale: 0.84, opacity: 0.9, zIndex: 10 };
-    if (offset === 1) return { x: '34%', scale: 0.84, opacity: 0.9, zIndex: 10 };
-    if (offset === -2) return { x: '-220%', scale: 0.76, opacity: 0, zIndex: 5 };
-    if (offset === 2) return { x: '120%', scale: 0.76, opacity: 0, zIndex: 5 };
-    return { x: offset < 0 ? '-300%' : '200%', scale: 0.74, opacity: 0, zIndex: 1 };
+    if (offset === -1) return { x: '-154%', scale: 0.88, opacity: 0.72, zIndex: 10 };
+    if (offset === 1) return { x: '54%', scale: 0.88, opacity: 0.72, zIndex: 10 };
+    if (offset === -2) return { x: '-256%', scale: 0.82, opacity: 0, zIndex: 5 };
+    if (offset === 2) return { x: '156%', scale: 0.82, opacity: 0, zIndex: 5 };
+    return { x: offset < 0 ? '-340%' : '240%', scale: 0.8, opacity: 0, zIndex: 1 };
   };
 
   return (
@@ -193,9 +248,16 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
         </div>
       </div>
 
-      <div ref={ref} {...pauseProps} data-reveal="block" className="relative w-full overflow-hidden px-3 sm:px-6 lg:px-8 py-2">
-        {/* Carousel stage: fixed-dimension cards move purely via GPU transform (zero hang/reflow) */}
-        <div className="relative w-full h-[460px] md:h-[560px] max-w-[1520px] mx-auto overflow-hidden">
+      <div
+        ref={ref}
+        {...pauseProps}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        data-reveal="block"
+        className="relative w-full overflow-hidden px-3 sm:px-6 lg:px-8 py-2"
+      >
+        {/* Horizontal 3-card stage */}
+        <div className="relative w-full h-[555px] sm:h-[580px] lg:h-[600px] max-w-[1520px] mx-auto overflow-hidden">
           {MODELS.map((m, idx) => {
             let offset = idx - active;
             if (offset > total / 2) offset -= total;
@@ -239,12 +301,14 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
                 role={isCenter ? 'group' : undefined}
                 aria-roledescription={isCenter ? 'slide' : undefined}
                 aria-hidden={!isVisible ? true : undefined}
-                className={`w-full md:w-[52%] max-w-[760px] h-[440px] md:h-[540px] flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ${
-                  isCenter ? 'ring-slate-200 bg-white' : 'ring-white/10 bg-slate-900 cursor-pointer group'
+                className={`w-[94%] sm:w-[70%] md:w-[50%] lg:w-[46%] max-w-[580px] h-[535px] sm:h-[555px] lg:h-[575px] flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden bg-white transition-shadow duration-300 ${
+                  isCenter
+                    ? 'shadow-[0_24px_48px_-12px_rgba(18,59,146,0.22)] ring-1 ring-[#002DC2]/15'
+                    : 'shadow-lg ring-1 ring-slate-200/90 cursor-pointer hover:opacity-95'
                 }`}
               >
-                {/* Image container: ONLY this card's 2 photos */}
-                <div className="relative w-full flex-1 overflow-hidden bg-slate-900">
+                {/* Prominent, unobstructed product image area */}
+                <div className="relative w-full h-[240px] sm:h-[275px] lg:h-[295px] shrink-0 overflow-hidden bg-slate-100">
                   {m.photos.map((ph, pIdx) => {
                     const showPhoto = isCenter ? pIdx === photoIdx : pIdx === 0;
                     if (!isCenter && pIdx !== 0) return null;
@@ -262,25 +326,17 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
                     );
                   })}
 
-                  <div className={`absolute inset-0 pointer-events-none ${
-                    isCenter
-                      ? 'bg-gradient-to-b from-black/35 via-transparent to-transparent'
-                      : 'bg-gradient-to-t from-black/80 via-black/20 to-black/30'
-                  }`} />
-
-                  {/* Category pill */}
-                  <div className={`absolute z-10 pointer-events-none ${
-                    isCenter ? 'top-4 left-4 sm:top-5 sm:left-6' : 'top-5 inset-x-5'
-                  }`}>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-black/65 ring-1 ring-white/30 px-3 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
-                      <GroupIcon className="w-4 h-4 text-[#5ED16F] shrink-0" />
+                  {/* Category pill at top-left (light clean badge, no dark overlay hiding the photo) */}
+                  <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 shadow-sm ring-1 ring-slate-200/80 px-3 py-1 text-2xs sm:text-xs font-extrabold uppercase tracking-wider text-[#123B92]">
+                      <GroupIcon className="w-3.5 h-3.5 text-[#002DC2] shrink-0" />
                       {t(m.categoryKey)}
                     </span>
                   </div>
 
-                  {/* Center card: 2-photo toggle dots */}
+                  {/* Active card: 2-photo toggle dots at top-right */}
                   {isCenter && (
-                    <div className="absolute top-4 right-4 sm:top-5 sm:right-6 z-10 flex items-center gap-1.5 bg-black/65 rounded-full px-2.5 py-1 ring-1 ring-white/25">
+                    <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 flex items-center gap-1.5 bg-white/95 shadow-sm rounded-full px-2.5 py-1.5 ring-1 ring-slate-200/80">
                       {m.photos.map((_, pIdx) => (
                         <button
                           key={pIdx}
@@ -288,83 +344,73 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
                           onClick={(e) => { e.stopPropagation(); setPhotoIdx(pIdx); }}
                           aria-label={`Photo ${pIdx + 1} of 2`}
                           className={`h-2 rounded-full transition-all cursor-pointer ${
-                            pIdx === photoIdx ? 'w-5 bg-[#5ED16F]' : 'w-2 bg-white/50 hover:bg-white/80'
+                            pIdx === photoIdx ? 'w-5 bg-[#002DC2]' : 'w-2 bg-slate-300 hover:bg-slate-400'
                           }`}
                         />
                       ))}
                     </div>
                   )}
-
-                  {/* Side peek cards: clean title + arrow (no buttons/footer clutter) */}
-                  {!isCenter && (
-                    <>
-                      <div className={`absolute bottom-6 inset-x-6 z-10 pointer-events-none ${isLeft ? 'text-right' : 'text-left'}`}>
-                        <h3 className="text-xl lg:text-2xl font-black text-white drop-shadow leading-tight">
-                          {modelName}
-                        </h3>
-                        {m.modelCode && (
-                          <p className="text-xs font-bold text-[#5ED16F] mt-1 drop-shadow">
-                            {m.modelCode}
-                          </p>
-                        )}
-                      </div>
-                      {(isLeft || isRight) && (
-                        <button
-                          type="button"
-                          onClick={(e) => { e.stopPropagation(); go(idx); }}
-                          aria-label={isLeft ? t('common_prevProduct') : t('common_nextProduct')}
-                          className={`hidden md:flex absolute ${isLeft ? 'right-6' : 'left-6'} top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-xl bg-white hover:bg-slate-100 text-slate-900 shadow-2xl items-center justify-center transition-transform active:scale-90 cursor-pointer`}
-                        >
-                          {isLeft ? <ChevronLeft className="w-6 h-6" /> : <ChevronRight className="w-6 h-6" />}
-                        </button>
-                      )}
-                    </>
-                  )}
                 </div>
 
-                {/* Neat compact info bar below image (center card only, never hides the photo) */}
-                {isCenter && (
-                  <div className="relative px-5 py-4 sm:px-7 sm:py-5 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 border-t border-slate-100 shrink-0">
-                  <div className="min-w-0 space-y-1">
+                {/* Clean structured information area */}
+                <div className="relative flex-1 px-5 py-4 sm:px-6 sm:py-5 bg-white flex flex-col justify-between gap-3 border-t border-slate-100">
+                  <div className="space-y-2 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#123B92] leading-tight">
+                      <h3 className="text-lg sm:text-xl font-black tracking-tight text-[#123B92] leading-snug">
                         {modelName}
                       </h3>
                       {m.modelCode && (
-                        <span className="text-xs font-bold text-[#002DC2] bg-[#F0F4FD] border border-[#002DC2]/20 px-2.5 py-0.5 rounded-full">
+                        <span className="text-2xs sm:text-xs font-bold text-[#002DC2] bg-[#F0F4FD] border border-[#002DC2]/20 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                           {m.modelCode}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 font-semibold truncate">
-                      {m.shortSummary}
+
+                    <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed line-clamp-2">
+                      {t(m.descKey)}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
+                  {/* Key Specifications Strip */}
+                  <dl className="grid grid-cols-3 divide-x divide-slate-200/90 bg-slate-50 rounded-xl px-2 py-2.5 border border-slate-200/70">
+                    {m.facts.map((f, j) => (
+                      <div key={j} className="min-w-0 flex flex-col px-2 text-center">
+                        <dd className="text-xs sm:text-sm font-black text-[#123B92] leading-tight truncate">
+                          {f.value}
+                        </dd>
+                        <dt className="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight truncate">
+                          {t(f.labelKey)}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {/* Action buttons (interactive on center card) */}
+                  <div className={`grid grid-cols-2 gap-2.5 pt-0.5 ${!isCenter ? 'pointer-events-none opacity-65' : ''}`}>
                     <button
                       type="button"
+                      tabIndex={isCenter ? 0 : -1}
                       onClick={() => onOpenQuoteModal && onOpenQuoteModal({ capacityNeeded: m.quoteLabel })}
-                      className="btn-fx inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 bg-[#002DC2] hover:bg-[#123B92] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md cursor-pointer whitespace-nowrap"
+                      className="btn-fx inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#002DC2] hover:bg-[#123B92] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm cursor-pointer whitespace-nowrap"
                     >
                       <MessageSquareQuote className="hidden sm:block w-4 h-4 shrink-0" />
                       {t('common_showcase_getQuote')}
                     </button>
                     <button
                       type="button"
+                      tabIndex={isCenter ? 0 : -1}
                       onClick={() => navigate(m.path)}
-                      className="btn-fx inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 bg-slate-100 hover:bg-slate-200 text-[#123B92] font-bold text-xs sm:text-sm rounded-xl cursor-pointer whitespace-nowrap"
+                      className="btn-fx inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#F0F4FD] hover:bg-[#E1E9FA] text-[#123B92] font-bold text-xs sm:text-sm rounded-xl border border-[#002DC2]/15 cursor-pointer whitespace-nowrap"
                     >
                       {t('common_showcase_learnMore')}
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   </div>
                 </div>
-                )}
 
                 {/* Progress bar at the bottom of the active card */}
                 {isCenter && running && (
-                  <div className="absolute bottom-0 inset-x-0 h-1 bg-slate-200 z-20 overflow-hidden">
+                  <div className="absolute bottom-0 inset-x-0 h-1 bg-slate-100 z-20 overflow-hidden">
                     <div
                       key={active}
                       className="hero-progress h-full bg-gradient-to-r from-[#002DC2] to-[#23AC39]"
@@ -375,15 +421,33 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
               </motion.div>
             );
           })}
-        </div>
 
-        {/* one dot per model; on phones (no side cards) with the arrows beside them */}
-        <div className="flex items-center justify-center gap-0.5 sm:gap-1 pt-5">
+          {/* Desktop/Tablet floating Left & Right navigation arrows */}
           <button
             type="button"
             onClick={() => go(active - 1)}
             aria-label={t('common_prevProduct')}
-            className="md:hidden mr-2 w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-900 shadow-md flex items-center justify-center cursor-pointer"
+            className="hidden md:flex absolute left-3 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-2xl bg-white hover:bg-[#F0F4FD] text-[#123B92] border border-slate-200 shadow-xl items-center justify-center transition-transform active:scale-95 cursor-pointer"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(active + 1)}
+            aria-label={t('common_nextProduct')}
+            className="hidden md:flex absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-2xl bg-white hover:bg-[#F0F4FD] text-[#123B92] border border-slate-200 shadow-xl items-center justify-center transition-transform active:scale-95 cursor-pointer"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* 7 pagination indicators + mobile prev/next buttons */}
+        <div className="flex items-center justify-center gap-1 pt-5">
+          <button
+            type="button"
+            onClick={() => go(active - 1)}
+            aria-label={t('common_prevProduct')}
+            className="md:hidden mr-2 w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#123B92] shadow-md flex items-center justify-center cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -396,8 +460,8 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
               aria-current={active === idx ? 'true' : undefined}
               className="group h-6 min-w-6 px-0.5 flex items-center justify-center cursor-pointer"
             >
-              <span className={`block h-2 rounded-full transition-colors duration-300 ${
-                active === idx ? 'w-8 bg-slate-900' : 'w-2 bg-slate-300 group-hover:bg-slate-500'
+              <span className={`block h-2 rounded-full transition-all duration-300 ${
+                active === idx ? 'w-8 bg-[#002DC2]' : 'w-2 bg-slate-300 group-hover:bg-slate-400'
               }`} />
             </button>
           ))}
@@ -405,7 +469,7 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
             type="button"
             onClick={() => go(active + 1)}
             aria-label={t('common_nextProduct')}
-            className="md:hidden ml-2 w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-900 shadow-md flex items-center justify-center cursor-pointer"
+            className="md:hidden ml-2 w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#123B92] shadow-md flex items-center justify-center cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
