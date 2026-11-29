@@ -312,8 +312,9 @@ export default function ProductModelShowcase({ onOpenQuoteModal }) {
                   <div className={`relative flex-1 flex flex-col overflow-hidden bg-white ${isCenter ? 'rounded-[calc(1rem-3px)] sm:rounded-[calc(1.5rem-3px)]' : 'rounded-2xl sm:rounded-3xl'
                     }`}>
                     {/* Prominent, unobstructed product image area (full card height on 20% side cards, ~52% on 50% center card) */}
-                  isCenter ? 'h-[260px] sm:h-[285px] lg:h-[310px] shrink-0' : 'flex-1'
-                }`}>
+                    <div className={`relative w-full overflow-hidden bg-slate-100 ${
+                      isCenter ? 'h-[260px] sm:h-[285px] lg:h-[310px] shrink-0' : 'flex-1'
+                    }`}>
                     {m.photos.map((ph, pIdx) => {
                       const showPhoto = isCenter ? pIdx === photoIdx : pIdx === 0;
                       if (!isCenter && pIdx !== 0) return null;
