@@ -81,11 +81,6 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'solar-water-heater', path: '/solar-water-heater', page: 'catalog', icon: ShowerHead,
-    titleKey: 'cat_swh', shortKey: 'cat_swhShort', descKey: 'cat_swhDesc', bodyKey: 'cat_swhBody',
-    points: ['cat_swhPoint1', 'cat_swhPoint2', 'cat_swhPoint3']
-  },
-  {
     id: 'research-and-development', path: '/research-and-development', icon: Microscope,
     titleKey: 'prod_rndTitle', shortKey: 'prod_rndShort', descKey: 'prod_rndDesc',
     points: ['cat_rndPoint1', 'cat_rndPoint2', 'prod_rndPoint3'],
@@ -113,11 +108,21 @@ export const CATALOG = [
         ]
       },
       {
+        id: 'parabolic-trough-rnd', path: '/research-and-development/parabolic-trough-manipal', page: 'catalog', icon: Sun,
+        titleKey: 'cat_ptcManipal', shortKey: 'cat_ptcManipalShort', bodyKey: 'cat_ptcManipalBody',
+        points: ['cat_ptcManipalPoint1', 'cat_ptcManipalPoint2', 'cat_ptcManipalPoint3']
+      },
+      {
         id: 'log-splitter', path: '/research-and-development/wood-log-splitter', page: 'catalog', icon: Axe,
         titleKey: 'cat_logSplitter', shortKey: 'cat_logSplitterShort', bodyKey: 'cat_logSplitterBody',
         points: ['cat_logPoint1', 'cat_logPoint2', 'cat_logPoint3']
       }
     ]
+  },
+  {
+    id: 'solar-water-heater', path: '/solar-water-heater', page: 'catalog', icon: ShowerHead,
+    titleKey: 'cat_swh', shortKey: 'cat_swhShort', descKey: 'cat_swhDesc', bodyKey: 'cat_swhBody',
+    points: ['cat_swhPoint1', 'cat_swhPoint2', 'cat_swhPoint3']
   }
 ];
 
@@ -157,6 +162,7 @@ const SHOWCASE_PHOTOS = {
   'solar-water-heater': [{ src: '/images/home-hero/service-water-heater.webp', w: 1600, h: 800, position: '80% 50%' }],
   'pv-bending-test': [1, 2],
   'pv-visual-inspection': [1, 2],
+  'parabolic-trough-rnd': [1, 2],
   'shadow-dial': [2, 1],
   'log-splitter': [1, 2, 3],
 };

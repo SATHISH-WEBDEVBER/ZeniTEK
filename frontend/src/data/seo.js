@@ -9,7 +9,7 @@ export const DEFAULT_DESCRIPTION = 'ZeniTEK designs and builds solar dryers, sol
 const DESCRIPTIONS = {
   '/': DEFAULT_DESCRIPTION,
   '/about': 'About ZeniTEK, a solar thermal engineering company from Erode, Tamil Nadu, building solar dryers, solar thermal systems and research equipment for farmers, industry and universities.',
-  '/products': 'Every ZeniTEK product: box and D-shape solar dryers, parabolic trough collectors, Scheffler dishes, solar water heaters, PV laboratory equipment and a wood log splitter.',
+  '/products': 'Every ZeniTEK product: box and D-shape solar dryers, parabolic trough collectors, Scheffler dishes, research & development equipment, and solar water heaters.',
   '/solar-dryer-models': 'ZeniTEK solar dryer models: 6, 12 and 50 sq.ft box dryers and walk-in D-shape solar dryers from 150 to 1,000 sq.ft, with specifications, photos and brochures.',
   '/solar-thermal-system': 'Parabolic trough collectors and Scheffler dishes by ZeniTEK for hot water, steam and process heat in industries, villages and universities.',
   '/research-and-development': 'ZeniTEK research and development: PV laboratory test setups, a wood log splitter for Sikkim tribal communities and custom equipment built with universities.',

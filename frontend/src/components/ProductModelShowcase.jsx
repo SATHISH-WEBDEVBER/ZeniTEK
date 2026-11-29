@@ -90,25 +90,6 @@ const MODELS = [
     ],
   },
   {
-    id: 'solar-water-heater',
-    categoryKey: 'showcase_catWaterHeater',
-    nameKey: 'cat_swh',
-    modelCode: 'ETC System',
-    descKey: 'showcase_swhDesc',
-    icon: ShowerHead,
-    path: '/solar-water-heater',
-    quoteLabel: 'Solar Water Heater (ETC System)',
-    photos: [
-      { src: '/images/home-hero/service-water-heater.webp', position: '68% 50%' },
-      { src: '/images/products/solar-water-heater/solar-water-heater/solar-water-heater-01.webp', position: '50% 35%' },
-    ],
-    facts: [
-      { value: '100–5,000+ LPD', labelKey: 'showcase_lblCapacity' },
-      { value: '60°C – 80°C', labelKey: 'showcase_lblTemp' },
-      { value: 'Evacuated Tube', labelKey: 'showcase_lblCollector' },
-    ],
-  },
-  {
     id: 'pv-laboratory',
     categoryKey: 'showcase_catRnd',
     nameKey: 'cat_pvLab',
@@ -128,6 +109,25 @@ const MODELS = [
     ],
   },
   {
+    id: 'parabolic-trough-manipal',
+    categoryKey: 'showcase_catRnd',
+    nameKey: 'cat_ptcManipal',
+    modelCode: 'Manipal Univ.',
+    descKey: 'showcase_ptcManipalDesc',
+    icon: Sun,
+    path: '/research-and-development/parabolic-trough-manipal',
+    quoteLabel: 'Parabolic Trough Collector – Manipal University (R&D)',
+    photos: [
+      { src: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-08.webp', position: '50% 50%' },
+      { src: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-09.webp', position: '50% 50%' },
+    ],
+    facts: [
+      { value: 'Manipal Univ.', labelKey: 'showcase_lblDeployed' },
+      { value: 'Solar Thermal', labelKey: 'showcase_lblFocus' },
+      { value: 'Single-Axis', labelKey: 'showcase_lblTracking' },
+    ],
+  },
+  {
     id: 'log-splitter',
     categoryKey: 'showcase_catRnd',
     nameKey: 'showcase_logSplitterName',
@@ -144,6 +144,25 @@ const MODELS = [
       { value: 'Heavy-Duty', labelKey: 'showcase_lblGrade' },
       { value: 'High-Torque', labelKey: 'showcase_lblPower' },
       { value: 'Mobile Frame', labelKey: 'showcase_lblMobility' },
+    ],
+  },
+  {
+    id: 'solar-water-heater',
+    categoryKey: 'showcase_catWaterHeater',
+    nameKey: 'cat_swh',
+    modelCode: 'ETC System',
+    descKey: 'showcase_swhDesc',
+    icon: ShowerHead,
+    path: '/solar-water-heater',
+    quoteLabel: 'Solar Water Heater (ETC System)',
+    photos: [
+      { src: '/images/home-hero/service-water-heater.webp', position: '68% 50%' },
+      { src: '/images/products/solar-water-heater/solar-water-heater/solar-water-heater-01.webp', position: '50% 35%' },
+    ],
+    facts: [
+      { value: '100–5,000+ LPD', labelKey: 'showcase_lblCapacity' },
+      { value: '60°C – 80°C', labelKey: 'showcase_lblTemp' },
+      { value: 'Evacuated Tube', labelKey: 'showcase_lblCollector' },
     ],
   },
 ];

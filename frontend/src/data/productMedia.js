@@ -105,6 +105,10 @@ export const PRODUCT_PHOTOS = {
     { src: '/images/products/research-and-development/log-splitter/log-splitter-02.webp', thumb: '/images/products/research-and-development/log-splitter/log-splitter-02-sm.webp', w: 1600, h: 976 },
     { src: '/images/products/research-and-development/log-splitter/log-splitter-03.webp', thumb: '/images/products/research-and-development/log-splitter/log-splitter-03-sm.webp', w: 758, h: 1600 },
   ],
+  'parabolic-trough-rnd': [
+    { src: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-08.webp', thumb: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-08-sm.webp', w: 1600, h: 722, place: "Manipal University, Karnataka", noteKey: "media_rndSetup" },
+    { src: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-09.webp', thumb: '/images/products/solar-thermal/parabolic-trough/parabolic-trough-09-sm.webp', w: 1600, h: 722, place: "Manipal University, Karnataka", noteKey: "media_rndSetup" },
+  ],
 };
 
 export const PRODUCT_VIDEOS = [
