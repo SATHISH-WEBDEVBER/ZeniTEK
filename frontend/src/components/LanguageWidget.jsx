@@ -5,10 +5,6 @@ import { useLanguage } from '../context/LanguageContext';
 export const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English' },
   { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
-  { code: 'hi', label: 'Hindi', native: 'हिंदी' },
-  { code: 'ml', label: 'Malayalam', native: 'മലയാളം' },
-  { code: 'te', label: 'Telugu', native: 'తెలుగు' },
-  { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' }
 ];
 
 // Language switcher.
@@ -45,7 +41,7 @@ export default function LanguageWidget({ variant = 'dropdown', onSelect, compact
         <div className="text-xs font-bold text-[#123B92] uppercase tracking-wider flex items-center gap-1.5">
           <Globe className="w-4 h-4 text-[#002DC2]" /> {t('navbar_language')}
         </div>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {LANGUAGES.map(l => (
             <button
               key={l.code}

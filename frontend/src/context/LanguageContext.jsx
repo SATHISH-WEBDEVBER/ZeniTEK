@@ -9,11 +9,13 @@ const LanguageContext = createContext();
 
 const STORAGE_KEY = 'zenitek-lang';
 
+const VISIBLE_LANGS = ['en', 'ta'];
+
 // The visitor's saved choice; storage can be unavailable (private mode, blocked site data)
 export const readSavedLang = () => {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return LANGS.includes(saved) ? saved : 'en';
+    return VISIBLE_LANGS.includes(saved) && LANGS.includes(saved) ? saved : 'en';
   } catch {
     return 'en';
   }

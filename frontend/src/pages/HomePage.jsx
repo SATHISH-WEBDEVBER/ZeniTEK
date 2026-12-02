@@ -213,7 +213,7 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
             return (
               <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-5 items-stretch">
                 {/* Featured Left Card (~40% width on desktop) */}
-                <div className="flex flex-col rounded-3xl overflow-hidden border border-[#123B92]/15 bg-[#123B92] shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group">
+                <div className="flex flex-col rounded-3xl overflow-hidden border-2 border-[#23AC39]/70 hover:border-[#123B92] bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group">
                   <div className="flex-1 bg-slate-100 flex items-center justify-center overflow-hidden">
                     <img
                       src={featuredApp.image}
@@ -222,14 +222,14 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
                       className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-6 sm:p-7 bg-[#123B92] space-y-2.5">
+                  <div className="p-6 sm:p-7 bg-white space-y-2.5">
                     <span className="inline-block w-fit px-3 py-1 rounded-full bg-[#23AC39] !text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
                       {t('apps_eyebrow')}
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-black tracking-tight !text-[#4ADE80]">
+                    <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#123B92]">
                       {t(featuredApp.titleKey)}
                     </h3>
-                    <p className="text-sm sm:text-base !text-white/95 leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                       {t(featuredApp.descKey)}
                     </p>
                   </div>
@@ -240,7 +240,7 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
                   {secondaryApps.map((item, idx) => (
                     <div
                       key={item.titleKey}
-                      className={`flex flex-col rounded-3xl overflow-hidden border border-[#123B92]/15 bg-[#123B92] shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group ${spanClasses[idx]}`}
+                      className={`flex flex-col rounded-3xl overflow-hidden border-2 border-[#23AC39]/70 hover:border-[#123B92] bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group ${spanClasses[idx]}`}
                     >
                       <div className="aspect-[4/3] w-full bg-slate-100 flex items-center justify-center overflow-hidden">
                         <img
@@ -250,11 +250,11 @@ export default function HomePage({ onOpenQuoteModal, onOpenDetailModal }) {
                           className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                         />
                       </div>
-                      <div className="flex-1 p-4 sm:p-5 bg-[#123B92] flex flex-col justify-center">
-                        <h3 className="text-lg sm:text-xl font-bold tracking-tight !text-[#4ADE80]">
+                      <div className="flex-1 p-4 sm:p-5 bg-white flex flex-col justify-center">
+                        <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#123B92]">
                           {t(item.titleKey)}
                         </h3>
-                        <p className="mt-1 text-xs sm:text-sm !text-white/95 leading-relaxed">
+                        <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
                           {t(item.descKey)}
                         </p>
                       </div>

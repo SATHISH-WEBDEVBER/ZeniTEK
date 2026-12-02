@@ -588,7 +588,7 @@ export default function SubsidiesPage({ onOpenQuoteModal }) {
           <div className="rounded-3xl border border-[#123B92]/15 bg-gradient-to-r from-[#123B92]/[0.04] via-white to-[#23AC39]/[0.06] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#1A822B] bg-[#EAF7EC] px-3 py-1 rounded-full">
-                <Building2 className="w-3.5 h-3.5" /> Pan-India Supply
+                <Building2 className="w-3.5 h-3.5" /> {t('sub_panIndiaBadge')}
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-[#123B92] tracking-tight">{t('sub_ngoTitle')}</h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{t('sub_ngoSub')}</p>
