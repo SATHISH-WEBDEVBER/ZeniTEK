@@ -192,7 +192,28 @@ export const productThumb = (node) => {
   return productPhotos(node).find(p => p.src === src)?.thumb || src;
 };
 
-export const findNodeByPath = (path) => CATALOG_ENTRIES.find(e => e.node.path === path) || null;
+// Navbar Products menu: these products show a chosen photo instead of their main image
+const MENU_IMAGES = {
+  'dryer-6': {
+    src: '/images/products/solar-dryer/dryer-6/dryer-6-07.webp',
+    thumb: '/images/products/solar-dryer/dryer-6/dryer-6-07-sm.webp',
+  },
+  'dryer-12': {
+    src: '/images/products/solar-dryer/dryer-12/dryer-12-05.webp',
+    thumb: '/images/products/solar-dryer/dryer-12/dryer-12-05-sm.webp',
+  },
+  'dryer-50': {
+    src: '/images/products/solar-dryer/dryer-50/dryer-50-11.webp',
+    thumb: '/images/products/solar-dryer/dryer-50/dryer-50-11-sm.webp',
+  },
+};
+export const menuImage = (node, large = false) => {
+  const chosen = node && MENU_IMAGES[node.id];
+  if (chosen) return large ? chosen.src : chosen.thumb;
+  return large ? productImage(node) : productThumb(node);
+};
+
+export const findNodeByPath =(path) => CATALOG_ENTRIES.find(e => e.node.path === path) || null;
 
 export const findNodeByModelId = (modelId) => CATALOG_ENTRIES.find(e => e.node.modelId === modelId) || null;
 

@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import useScrollLock, { useEscapeKey } from '../hooks/useScrollLock';
 import LanguageWidget from './LanguageWidget';
 import { PRODUCTS } from '../data/siteMap';
-import { nodeTitle, nodeShortTitle, productImage, productThumb, DRYER_GROUPS, dryerModels } from '../data/productCatalog';
+import { nodeTitle, nodeShortTitle, menuImage, DRYER_GROUPS, dryerModels } from '../data/productCatalog';
 import { PRODUCT_PHOTOS, PRODUCT_VIDEOS } from '../data/productMedia';
 import { zenitekRealGallery } from '../data/zenitekRealGalleryData';
 import { brochures } from '../data/brochuresData';
@@ -89,12 +89,13 @@ function NavPill() {
 const menuChildren = (product) => (product.children || []).flatMap(c => [{ node: c, depth: 0 }, ...(c.children || []).map(g => ({ node: g, depth: 1 }))]);
 
 // One product in the Products menu: its photo, and its name below it in blue (green on hover)
-function MenuTile({ node, label, large = false, compact = false, index = 0, onNavigate }) {
+// wide: a fixed 16:9 photo (box dryers), the same shape as their photos, so the whole dryer fits
+function MenuTile({ node, label, large = false, compact = false, wide = false, index = 0, onNavigate }) {
   return (
     <Link to={node.path} onClick={onNavigate} style={{ '--i': index }} className="menu-in group min-h-0 min-w-0 flex flex-col gap-1.5">
-      <span className="relative flex-1 min-h-0 rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-200 group-hover:ring-2 group-hover:ring-[#23AC39] transition-shadow">
+      <span className={`relative ${wide ? 'aspect-video shrink-0' : 'flex-1 min-h-0'} rounded-xl overflow-hidden bg-slate-100 ring-1 ring-slate-200 group-hover:ring-2 group-hover:ring-[#23AC39] transition-shadow`}>
         <img
-          src={large ? productImage(node) : productThumb(node)}
+          src={menuImage(node, large)}
           alt=""
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
@@ -121,11 +122,12 @@ function ProductMenuPanel({ product, onNavigate }) {
   if (product.id === 'solar-dryer') {
     content = DRYER_GROUPS.map(group => {
       const models = dryerModels(group.id);
+      const wide = group.id === 'box';
       return (
-        <div key={group.id} className="flex-1 min-h-0 flex flex-col gap-1.5">
+        <div key={group.id} className={`${wide ? 'shrink-0' : 'flex-1 min-h-0'} flex flex-col gap-1.5`}>
           <p className="text-2xs xl:text-xs font-black uppercase tracking-wider text-[#1A822B]">{t(group.titleKey)}</p>
-          <div className={`flex-1 min-h-0 grid grid-rows-1 gap-3 ${models.length > 3 ? 'grid-cols-5' : 'grid-cols-3'}`}>
-            {models.map((model, i) => <MenuTile key={model.id} node={model} label={nodeShortTitle(model, t)} compact index={i + (group.id === 'tunnel' ? 3 : 0)} onNavigate={onNavigate} />)}
+          <div className={`${wide ? '' : 'flex-1 min-h-0'} grid grid-rows-1 gap-3 ${models.length > 3 ? 'grid-cols-5' : 'grid-cols-3'}`}>
+            {models.map((model, i) => <MenuTile key={model.id} node={model} label={nodeShortTitle(model, t)} compact wide={wide} index={i + (group.id === 'tunnel' ? 3 : 0)} onNavigate={onNavigate} />)}
           </div>
         </div>
       );
