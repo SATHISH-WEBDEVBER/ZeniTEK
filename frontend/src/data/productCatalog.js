@@ -214,6 +214,10 @@ const MENU_IMAGES = {
     src: '/images/products/solar-dryer/tunnel-h2008-250/tunnel-h2008-250-03.webp',
     thumb: '/images/products/solar-dryer/tunnel-h2008-250/tunnel-h2008-250-03-sm.webp',
   },
+  'tunnel-p1709-200': {
+    src: '/images/products/solar-dryer/tunnel-p1709-200/tunnel-p1709-200-02.webp',
+    thumb: '/images/products/solar-dryer/tunnel-p1709-200/tunnel-p1709-200-02-sm.webp',
+  },
 };
 export const menuImage = (node, large = false) => {
   const chosen = node && MENU_IMAGES[node.id];
