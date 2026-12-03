@@ -115,23 +115,23 @@ function MenuTile({ node, label, large = false, compact = false, wide = false, i
 
 // Products menu, right-hand side: the hovered product area's products as large photo tiles that
 // share the menu's height. Solar Dryer Models: the three sq.ft box dryers in the first row, the
-// five tunnel dryers in the second.
+// D-shape tunnel dryers in the second, each as a 16:9 photo so the whole dryer shows.
 function ProductMenuPanel({ product, onNavigate }) {
   const { t } = useLanguage();
   let content;
   if (product.id === 'solar-dryer') {
-    content = DRYER_GROUPS.map(group => {
+    // the 16:9 tiles are sized by the menu's width, so the two rows are spread over its height
+    content = <div className="flex-1 min-h-0 flex flex-col justify-evenly gap-4">{DRYER_GROUPS.map(group => {
       const models = dryerModels(group.id);
-      const wide = group.id === 'box';
       return (
-        <div key={group.id} className={`${wide ? 'shrink-0' : 'flex-1 min-h-0'} flex flex-col gap-1.5`}>
+        <div key={group.id} className="shrink-0 flex flex-col gap-1.5">
           <p className="text-2xs xl:text-xs font-black uppercase tracking-wider text-[#1A822B]">{t(group.titleKey)}</p>
-          <div className={`${wide ? '' : 'flex-1 min-h-0'} grid grid-rows-1 gap-3 ${models.length > 3 ? 'grid-cols-5' : 'grid-cols-3'}`}>
-            {models.map((model, i) => <MenuTile key={model.id} node={model} label={nodeShortTitle(model, t)} compact wide={wide} index={i + (group.id === 'tunnel' ? 3 : 0)} onNavigate={onNavigate} />)}
+          <div className={`grid grid-rows-1 gap-3 ${models.length > 3 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+            {models.map((model, i) => <MenuTile key={model.id} node={model} label={nodeShortTitle(model, t)} compact wide index={i + (group.id === 'tunnel' ? 3 : 0)} onNavigate={onNavigate} />)}
           </div>
         </div>
       );
-    });
+    })}</div>;
   } else if (product.children) {
     // every product and sub-product of the area, plus a tile for the area's own page
     const nodes = menuChildren(product).map(({ node }) => node);
